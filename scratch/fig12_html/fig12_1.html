@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line {
+  width: 2.5px;
+  height: 14px;
+  background: #334155;
+}
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.box { border-radius: 14px; padding: 18px 20px; background: #ffffff; }
+.box-top { border: 2px solid #64748b; }
+.box-mid { border: 2.5px solid #2563eb; background: #f8fbff; }
+.box-bot { border: 2.5px solid #7c3aed; background: #faf5ff; }
+.box-h { text-align: center; font-size: 17.5px; font-weight: 700; margin-bottom: 14px; }
+.box-top .box-h { color: #1e293b; }
+.box-mid .box-h { color: #1d4ed8; }
+.box-bot .box-h { color: #6d28d9; text-align: center; margin-bottom: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 12px 10px; background: #f8fafc; text-align: center; }
+.mini.hl { border-color: #0284c7; background: #f0f9ff; }
+.mini-t { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.mini-b { font-size: 13px; line-height: 1.5; color: #475569; }
+.sub-note { text-align: center; font-size: 13.5px; color: #334155; margin-top: 12px; font-weight: 600; }
+.grid4-mid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.card3 { border: 1.5px solid #3b82f6; border-radius: 12px; padding: 13px 13px; background: #ffffff; }
+.card3-t { font-size: 14.5px; font-weight: 700; color: #1d4ed8; text-align: center; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid #dbeafe; }
+.card3 ul { list-style: none; font-size: 12.8px; line-height: 1.62; color: #334155; }
+.card3 li::before { content: "• "; color: #2563eb; font-weight: bold; }
+.bot-p { text-align: center; font-size: 14.5px; line-height: 1.6; color: #4c1d95; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第十二週：專案上下游資產與 Google Flow 分鏡動態化管線架構】</div>
+  <div class="box box-top">
+    <div class="box-h">【上游資產整合輸入（第 4 週 ～ 第 11 週累積成果）】</div>
+    <div class="grid4">
+      <div class="mini"><div class="mini-t">第 4 週：Imagen 3</div><div class="mini-b">S-S-L-M 視覺屬性<br>主視覺風格與主角原型</div></div>
+      <div class="mini"><div class="mini-t">第 5 &amp; 9 週：企劃書</div><div class="mini-b">權威統計數據洞察<br>Persona 痛點與階梯 CTA</div></div>
+      <div class="mini"><div class="mini-t">第 10 週：活動網頁</div><div class="mini-b">PAS 說服邏輯動線<br>最終導流承諾表單</div></div>
+      <div class="mini hl"><div class="mini-t">第 11 週：Google Pomelli</div><div class="mini-b">Business DNA 色票與字型<br>Photoshoot 生活情境美學</div></div>
+    </div>
+    <div class="sub-note">▼ 統整角色外貌、色調規格與說服訴求，轉化為分場敘事腳本 ▼</div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>三幕式劇本拆解與資產錨定匯入</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-mid">
+    <div class="box-h">【第 12 週核心引擎：Google Flow（Storyboard Studio、Inpainting &amp; 靜態轉動畫）】</div>
+    <div class="grid4-mid">
+      <div class="card3">
+        <div class="card3-t">1. 三幕式劇本結構化</div>
+        <ul>
+          <li>黃金 3 秒 Hook 設計</li>
+          <li>衝突升級與數據視覺化</li>
+          <li>結局解方與網頁 CTA 呼應</li>
+          <li>精準切分 6～8 格分鏡場次</li>
+        </ul>
+      </div>
+      <div class="card3">
+        <div class="card3-t">2. 主體鎖定（Ingredients）</div>
+        <ul>
+          <li>清理重複暱稱，單一主資產</li>
+          <li>撰寫不可變 Anchor 錨定字串</li>
+          <li>綁定參考圖與 DNA 色調</li>
+          <li>前置錨定逐格渲染 6～8 格</li>
+        </ul>
+      </div>
+      <div class="card3">
+        <div class="card3-t">3. Inpainting 局部修復</div>
+        <ul>
+          <li>筆刷遮罩涵蓋 10% 緩衝區</li>
+          <li>以正向環境語彙局部置換</li>
+          <li>修補手指、雜物與字卡留白</li>
+          <li>保住 90% 原構圖與一致臉孔</li>
+        </ul>
+      </div>
+      <div class="card3">
+        <div class="card3-t">4. 靜態轉動畫與盲測</div>
+        <ul>
+          <li>單圖轉動態 Image-to-Video</li>
+          <li>首尾影格 Frames to Video</li>
+          <li>裁剪 3–4 秒物理穩定精華</li>
+          <li>執行同儕「靜音看圖盲測」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「6～8 格一致性分鏡圖 ＋ Inpainting 精修圖 ＋ 3～4 段穩定動態片段」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-bot">
+    <div class="box-h">【下游承接與跨週延伸（第 13～16 週聲音敘事、剪輯與 Demo Day）】</div>
+    <div class="bot-p">將本週產出的動態鏡頭與旁白草稿導入 <b>第 13 週 Google Vids（Lyria 3 Pro 原創配樂、TTS 情緒旁白與數位人）</b>，<br>並於 <b>第 14 週透過 Veo 3.1 與 Scenebuilder</b> 剪輯成「概念 ➔ 網頁 ➔ 社群 ➔ 影音」四位一體的倡議短片！</div>
+  </div>
+</div>
+</body></html>

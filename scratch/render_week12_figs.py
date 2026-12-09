@@ -3,7 +3,14 @@ import subprocess
 from pathlib import Path
 from PIL import Image, ImageChops
 
-CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME_PATH = next(
+    (p for p in [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ] if os.path.exists(p)),
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+)
 OUT_DIR = Path("img")
 TMP_DIR = Path("scratch/fig12_html")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -75,15 +82,15 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 .mini-t {{ font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }}
 .mini-b {{ font-size: 13px; line-height: 1.5; color: #475569; }}
 .sub-note {{ text-align: center; font-size: 13.5px; color: #334155; margin-top: 12px; font-weight: 600; }}
-.grid3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }}
-.card3 {{ border: 1.5px solid #3b82f6; border-radius: 12px; padding: 14px 16px; background: #ffffff; }}
-.card3-t {{ font-size: 15px; font-weight: 700; color: #1d4ed8; text-align: center; margin-bottom: 10px; padding-bottom: 6px; border-bottom: 1px solid #dbeafe; }}
-.card3 ul {{ list-style: none; font-size: 13.5px; line-height: 1.65; color: #334155; }}
+.grid4-mid {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }}
+.card3 {{ border: 1.5px solid #3b82f6; border-radius: 12px; padding: 13px 13px; background: #ffffff; }}
+.card3-t {{ font-size: 14.5px; font-weight: 700; color: #1d4ed8; text-align: center; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid #dbeafe; }}
+.card3 ul {{ list-style: none; font-size: 12.8px; line-height: 1.62; color: #334155; }}
 .card3 li::before {{ content: "• "; color: #2563eb; font-weight: bold; }}
 .bot-p {{ text-align: center; font-size: 14.5px; line-height: 1.6; color: #4c1d95; }}
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【第十二週：專案上下游資產與一致性分鏡管線架構】</div>
+  <div class="pill-title">【第十二週：專案上下游資產與 Google Flow 分鏡動態化管線架構】</div>
   <div class="box box-top">
     <div class="box-h">【上游資產整合輸入（第 4 週 ～ 第 11 週累積成果）】</div>
     <div class="grid4">
@@ -96,8 +103,8 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
   </div>
   <div class="arrow-block"><div class="arrow-line"></div><div>三幕式劇本拆解與資產錨定匯入</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-mid">
-    <div class="box-h">【第 12 週核心引擎：Google Flow（Storyboard Studio &amp; Ingredients）】</div>
-    <div class="grid3">
+    <div class="box-h">【第 12 週核心引擎：Google Flow（Storyboard Studio、Inpainting &amp; 靜態轉動畫）】</div>
+    <div class="grid4-mid">
       <div class="card3">
         <div class="card3-t">1. 三幕式劇本結構化</div>
         <ul>
@@ -108,29 +115,38 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
         </ul>
       </div>
       <div class="card3">
-        <div class="card3-t">2. 主體一致性鎖定（Ingredients）</div>
+        <div class="card3-t">2. 主體鎖定（Ingredients）</div>
         <ul>
-          <li>整理 Characters / Locations / Props</li>
-          <li>清除重複暱稱，建立單一主資產</li>
+          <li>清理重複暱稱，單一主資產</li>
           <li>撰寫不可變 Anchor 錨定字串</li>
-          <li>綁定參考圖與 Business DNA 色調</li>
+          <li>綁定參考圖與 DNA 色調</li>
+          <li>前置錨定逐格渲染 6～8 格</li>
         </ul>
       </div>
       <div class="card3">
-        <div class="card3-t">3. 連續分鏡生成與檢核</div>
+        <div class="card3-t">3. Inpainting 局部修復</div>
         <ul>
-          <li>前置錨定提示詞逐格渲染</li>
-          <li>調度景別（WS/MS/CU/ECU）</li>
-          <li>檢驗 180 度軸線與視線連貫</li>
+          <li>筆刷遮罩涵蓋 10% 緩衝區</li>
+          <li>以正向環境語彙局部置換</li>
+          <li>修補手指、雜物與字卡留白</li>
+          <li>保住 90% 原構圖與一致臉孔</li>
+        </ul>
+      </div>
+      <div class="card3">
+        <div class="card3-t">4. 靜態轉動畫與盲測</div>
+        <ul>
+          <li>單圖轉動態 Image-to-Video</li>
+          <li>首尾影格 Frames to Video</li>
+          <li>裁剪 3–4 秒物理穩定精華</li>
           <li>執行同儕「靜音看圖盲測」</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「三幕式腳本 ＋ 鎖定 Ingredients ＋ 6～8 格一致性分鏡圖」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「6～8 格一致性分鏡圖 ＋ Inpainting 精修圖 ＋ 3～4 段穩定動態片段」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-bot">
-    <div class="box-h">【下游承接與跨週延伸（第 13～16 週多模態影音製作與 Demo Day）】</div>
-    <div class="bot-p">將本週定案的一致性分鏡關鍵影格導入 <b>第 13 週 Inpainting 區域修整、靜態圖轉動畫與 Lyria 3 Pro / TTS 配樂旁白</b>，<br>並於 <b>第 14 週透過 Veo 3.1 與 Scenebuilder</b> 剪輯成「概念 ➔ 網頁 ➔ 社群 ➔ 影音」四位一體的倡議短片！</div>
+    <div class="box-h">【下游承接與跨週延伸（第 13～16 週聲音敘事、剪輯與 Demo Day）】</div>
+    <div class="bot-p">將本週產出的動態鏡頭與旁白草稿導入 <b>第 13 週 Google Vids（Lyria 3 Pro 原創配樂、TTS 情緒旁白與數位人）</b>，<br>並於 <b>第 14 週透過 Veo 3.1 與 Scenebuilder</b> 剪輯成「概念 ➔ 網頁 ➔ 社群 ➔ 影音」四位一體的倡議短片！</div>
   </div>
 </div>
 </body></html>"""
@@ -347,7 +363,7 @@ HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
     <ul>
       <li>檢查 Assets 面板中的 <b>Characters / Locations / Props</b>，刪除因綽號或代名詞產生的重複角色條目（如合併「主角」與「小美」）。</li>
       <li>撰寫不可變的 <b>主體錨定字串（Anchor Prompt Formula）</b>，鎖定固定年齡、髮型、五官特徵、服裝款式與關鍵道具。</li>
-      <li>上傳第 4 週主視覺角色或於 Flow 先生成正面標準設定圖作為 <b>Ingredients 參考資產</b>，並對齊第 11 週 Business DNA 色調。</li>
+      <li>上傳第 4 週主視覺角色或於 Flow 先生成正面標準設定圖作為 <b>Ingredients 參考資產</b>（綁定前先確認參考圖無瑕疵），並對齊第 11 週 DNA 色調。</li>
     </ul>
   </div>
   <div class="arrow-block"><div class="arrow-line"></div><div>將單一主體資產綁定至所有對應分鏡格</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
@@ -360,56 +376,131 @@ HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
   </div>
   <div class="arrow-block"><div class="arrow-line"></div><div>全套 6～8 格分鏡圖輸出與品質把關</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="stage s4">
-    <div class="s-title">階段四：跨格一致性審查與下週影音交接（Consistency Audit &amp; Handoff）</div>
+    <div class="s-title">階段四：跨格一致性審查與修圖動態化交接（Consistency Audit &amp; Motion）</div>
     <ul>
       <li>逐格並排檢視服裝細節、道具造型與環境色溫，並邀請鄰組執行<b>「靜音看圖盲測」</b>驗證故事自明性。</li>
-      <li>匯出分鏡總表與關鍵影格圖檔，標記待第 13 週透過 <b>Inpainting</b> 修整或 <b>圖轉動畫 / Veo 3.1</b> 動態化的鏡頭。</li>
+      <li>標記局部瑕疵並隨即於 Google Flow 執行 <b>Inpainting 修整</b> 與 <b>圖轉動畫 / Frames to Video</b> 動態鏡頭生成。</li>
     </ul>
   </div>
 </div>
 </body></html>"""
 
 HTML_FIG5 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CSS}
-.gantt-box {{ background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }}
-.axis {{ display: grid; grid-template-columns: 290px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }}
-.axis div:not(:first-child) {{ text-align: center; border-left: 1px dashed #cbd5e1; }}
-.row {{ display: grid; grid-template-columns: 290px 1fr; align-items: center; margin-bottom: 16px; }}
-.row:last-child {{ margin-bottom: 0; }}
-.r-lbl {{ padding-right: 14px; }}
-.r-t {{ font-size: 14.5px; font-weight: 700; color: #0f172a; }}
-.r-sub {{ font-size: 12.5px; color: #64748b; margin-top: 2px; }}
-.track {{ position: relative; height: 40px; background: repeating-linear-gradient(to right, #f8fafc, #f8fafc calc(25% - 1px), #e2e8f0 calc(25% - 1px), #e2e8f0 25%); border-radius: 8px; border: 1px solid #e2e8f0; }}
-.bar {{ position: absolute; top: 5px; height: 28px; border-radius: 6px; color: #ffffff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }}
-.b1 {{ left: 0%; width: 25%; background: #2563eb; }}
-.b2 {{ left: 25%; width: 25%; background: #0284c7; }}
-.b3 {{ left: 50%; width: 33.33%; background: #d97706; }}
-.b4 {{ left: 83.33%; width: 16.67%; background: #16a34a; }}
+.flow4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }}
+.step {{ background: #ffffff; border-radius: 14px; padding: 14px 14px; position: relative; }}
+.st1 {{ border: 2px solid #ea580c; background: #fffaf5; }}
+.st2 {{ border: 2px solid #2563eb; background: #f5f9ff; }}
+.st3 {{ border: 2px solid #0891b2; background: #ecfeff; }}
+.st4 {{ border: 2px solid #16a34a; background: #f4fbf7; }}
+.st-num {{ display: inline-block; font-size: 12px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }}
+.st1 .st-num {{ background: #ea580c; }}
+.st2 .st-num {{ background: #2563eb; }}
+.st3 .st-num {{ background: #0891b2; }}
+.st4 .st-num {{ background: #16a34a; }}
+.st-t {{ font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }}
+.st-b {{ font-size: 13px; line-height: 1.55; color: #334155; }}
+.compare {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
+.cbox {{ background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 15px 18px; }}
+.cbox-h {{ font-size: 15.5px; font-weight: 700; color: #1e293b; margin-bottom: 8px; border-left: 5px solid #2563eb; padding-left: 10px; }}
+.cbox p {{ font-size: 13.5px; line-height: 1.6; color: #334155; margin-bottom: 8px; }}
+.tag-row {{ display: flex; flex-wrap: wrap; gap: 8px; }}
+.pill {{ background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }}
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘四大任務進度甘特圖】</div>
+  <div class="pill-title">【Google Flow：Inpainting 局部修復與靜態轉動畫雙重工作流】</div>
+  <div class="flow4">
+    <div class="step st1">
+      <div class="st-num">步驟 1：瑕疵盤點</div>
+      <div class="st-t">檢視待修整之分鏡格</div>
+      <div class="st-b">鎖定分鏡生成時出現的手指變形、背景雜物或字卡區干擾，避免整張重算破壞主角臉孔一致性。</div>
+    </div>
+    <div class="step st2">
+      <div class="st-num">步驟 2：遮罩重繪</div>
+      <div class="st-t">Inpainting 局部精修</div>
+      <div class="st-b">用筆刷僅塗抹異常區域（Mask），下達正向置換描述（如「乾淨木桌面」），保住 90% 原構圖與光影。</div>
+    </div>
+    <div class="step st3">
+      <div class="st-num">步驟 3：動態喚醒</div>
+      <div class="st-t">選用合適轉動態模式</div>
+      <div class="st-b">依分鏡任務選擇「單圖微動態」烘托情緒，或「首尾影格（Frames to Video）」銜接兩格連續動作。</div>
+    </div>
+    <div class="step st4">
+      <div class="st-num">步驟 4：物理品管</div>
+      <div class="st-t">運鏡與精華秒數裁剪</div>
+      <div class="st-b">檢視 4–8 秒成片中手部、文字與道具是否穩定，截取最穩定的前 3–4 秒匯出作為第 13–14 週音畫基底。</div>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="cbox">
+      <div class="cbox-h">模式 A：單圖轉動畫（Image-to-Video）</div>
+      <p><b>適用情境：</b>單一情緒定格（如《全家福》眨眼呼吸、熱湯冒煙、樹葉微風擺動）。只需上傳一張精修分鏡，透過運鏡提示詞控制攝影機移動方向與主體動作幅度。</p>
+      <div class="tag-row">
+        <span class="pill">Slow Push-in（緩推聚焦）</span>
+        <span class="pill">Gentle Pan（水平橫搖）</span>
+        <span class="pill">Subtle Motion（微動態呼吸）</span>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="cbox-h" style="border-color:#0891b2;">模式 B：首尾影格橋接（Frames to Video）</div>
+      <p><b>適用情境：</b>有明確前後狀態變化的相鄰分鏡（如「格 3 拿起彎曲紅蘿蔔」過渡到「格 4 切菜備料」）。在 Flow 指定 Start Frame 與 End Frame，讓模型自動補齊中間流暢動作。</p>
+      <div class="tag-row">
+        <span class="pill" style="background:#ecfeff; border-color:#67e8f9; color:#0e7490;">Start Frame 起點鎖定</span>
+        <span class="pill" style="background:#ecfeff; border-color:#67e8f9; color:#0e7490;">End Frame 終點鎖定</span>
+        <span class="pill" style="background:#ecfeff; border-color:#67e8f9; color:#0e7490;">Seamless Transition</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>"""
+
+HTML_FIG6 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CSS}
+.gantt-box {{ background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }}
+.axis {{ display: grid; grid-template-columns: 300px repeat(6, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 700; color: #475569; }}
+.axis div:not(:first-child) {{ text-align: center; border-left: 1px dashed #cbd5e1; }}
+.row {{ display: grid; grid-template-columns: 300px 1fr; align-items: center; margin-bottom: 14px; }}
+.row:last-child {{ margin-bottom: 0; }}
+.r-lbl {{ padding-right: 14px; }}
+.r-t {{ font-size: 14px; font-weight: 700; color: #0f172a; }}
+.r-sub {{ font-size: 12px; color: #64748b; margin-top: 2px; }}
+.track {{ position: relative; height: 38px; background: repeating-linear-gradient(to right, #f8fafc, #f8fafc calc(16.666% - 1px), #e2e8f0 calc(16.666% - 1px), #e2e8f0 16.666%); border-radius: 8px; border: 1px solid #e2e8f0; }}
+.bar {{ position: absolute; top: 5px; height: 26px; border-radius: 6px; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); white-space: nowrap; }}
+.b1 {{ left: 0%; width: 16.67%; background: #2563eb; }}
+.b2 {{ left: 16.67%; width: 16.67%; background: #0284c7; }}
+.b3 {{ left: 33.33%; width: 25%; background: #d97706; }}
+.b4 {{ left: 58.33%; width: 25%; background: #0891b2; }}
+.b5 {{ left: 83.33%; width: 16.67%; background: #16a34a; }}
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘五大任務進度甘特圖】</div>
   <div class="gantt-box">
     <div class="axis">
       <div>工作坊階段任務與主要負責角色</div>
-      <div>0 – 15 分鐘</div>
-      <div>15 – 30 分鐘</div>
-      <div>30 – 45 分鐘</div>
-      <div>45 – 60 分鐘</div>
+      <div>0–10 分</div>
+      <div>10–20 分</div>
+      <div>20–30 分</div>
+      <div>30–40 分</div>
+      <div>40–50 分</div>
+      <div>50–60 分</div>
     </div>
     <div class="row">
       <div class="r-lbl"><div class="r-t">任務一：三幕式劇本撰寫與拆解</div><div class="r-sub">內容策略師主導（產出 6–8 格文字腳本）</div></div>
-      <div class="track"><div class="bar b1">15 min｜劇本與鉤子定稿</div></div>
+      <div class="track"><div class="bar b1">10m｜劇本</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務二：Ingredients 資產建置鎖定</div><div class="r-sub">視覺總監主導（去重＋錨定字串＋參考圖）</div></div>
-      <div class="track"><div class="bar b2">15 min｜主體與風格錨定</div></div>
+      <div class="r-lbl"><div class="r-t">任務二：Ingredients 資產鎖定</div><div class="r-sub">視覺總監主導（去重＋錨定字串＋參考圖）</div></div>
+      <div class="track"><div class="bar b2">10m｜鎖定</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務三：Storyboard 連續分鏡生成</div><div class="r-sub">影音製作主導（前置提示詞＋景別調度）</div></div>
-      <div class="track"><div class="bar b3">20 min｜產製 6–8 格一致性分鏡圖</div></div>
+      <div class="r-lbl"><div class="r-t">任務三：分鏡生成與 Inpainting 修復</div><div class="r-sub">影音與視覺主導（6–8 格一致圖＋局部修補）</div></div>
+      <div class="track"><div class="bar b3">15 min｜分鏡與局部修補</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務四：靜音看圖盲測與教師簽章</div><div class="r-sub">PM 主導（跨組交換檢驗＋實作單簽核）</div></div>
-      <div class="track"><div class="bar b4">10 min｜盲測簽核</div></div>
+      <div class="r-lbl"><div class="r-t">任務四：靜態轉動畫與影格橋接</div><div class="r-sub">影音製作主導（產出 3–4 段穩定動態片段）</div></div>
+      <div class="track"><div class="bar b4">15 min｜圖轉動畫與橋接</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務五：靜音看圖盲測與教師簽章</div><div class="r-sub">PM 主導（跨組交換檢驗＋實作單簽核）</div></div>
+      <div class="track"><div class="bar b5">10m｜盲測</div></div>
     </div>
   </div>
 </div>
@@ -420,7 +511,8 @@ FIGS = [
     ("fig12_2", HTML_FIG2, 1200, 720),
     ("fig12_3", HTML_FIG3, 1200, 760),
     ("fig12_4", HTML_FIG4, 1200, 960),
-    ("fig12_5", HTML_FIG5, 1200, 560),
+    ("fig12_5", HTML_FIG5, 1200, 760),
+    ("fig12_6", HTML_FIG6, 1200, 600),
 ]
 
 def autocrop(png_path):

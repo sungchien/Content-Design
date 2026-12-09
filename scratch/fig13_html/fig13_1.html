@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.box { border-radius: 14px; padding: 18px 20px; background: #ffffff; }
+.box-top { border: 2px solid #64748b; }
+.box-mid { border: 2.5px solid #2563eb; background: #f8fbff; }
+.box-bot { border: 2.5px solid #7c3aed; background: #faf5ff; }
+.box-h { text-align: center; font-size: 17.5px; font-weight: 700; margin-bottom: 14px; }
+.box-top .box-h { color: #1e293b; }
+.box-mid .box-h { color: #1d4ed8; }
+.box-bot .box-h { color: #6d28d9; margin-bottom: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 12px 10px; background: #f8fafc; text-align: center; }
+.mini.hl { border-color: #0284c7; background: #f0f9ff; }
+.mini-t { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.mini-b { font-size: 13px; line-height: 1.5; color: #475569; }
+.sub-note { text-align: center; font-size: 13.5px; color: #334155; margin-top: 12px; font-weight: 600; }
+.grid3-mid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.track-card { border-radius: 12px; padding: 14px 16px; background: #ffffff; }
+.tc-vids { border: 2px solid #d97706; }
+.tc-tts { border: 2px solid #2563eb; }
+.tc-mix { border: 2px solid #059669; }
+.tc-t { font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+.tc-vids .tc-t { color: #b45309; }
+.tc-tts .tc-t { color: #1d4ed8; }
+.tc-mix .tc-t { color: #047857; }
+.track-card ul { list-style: none; font-size: 13px; line-height: 1.65; color: #334155; }
+.track-card li::before { content: "• "; font-weight: bold; }
+.tc-vids li::before { color: #d97706; }
+.tc-tts li::before { color: #2563eb; }
+.tc-mix li::before { color: #059669; }
+.bot-p { text-align: center; font-size: 14.5px; line-height: 1.65; color: #4c1d95; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第十三週：專案上下游資產與 Google Vids 聲音敘事管線架構】</div>
+  <div class="box box-top">
+    <div class="box-h">【上游資產整合輸入（第 4 週 ～ 第 12 週累積成果）】</div>
+    <div class="grid4">
+      <div class="mini"><div class="mini-t">第 4 &amp; 11 週：品牌基因</div><div class="mini-b">Business DNA 品牌語氣<br>Tone of Voice 與受眾調性</div></div>
+      <div class="mini"><div class="mini-t">第 6 &amp; 7 週：智財與倫理</div><div class="mini-b">免版權原創音樂規範<br>事實數據零偽造原則</div></div>
+      <div class="mini hl"><div class="mini-t">第 12 週：精修分鏡與動態</div><div class="mini-b">Inpainting 精修定稿圖<br>3～4 段穩定動態片段</div></div>
+      <div class="mini hl"><div class="mini-t">第 12 週：旁白與腳本</div><div class="mini-b">三幕式分場秒數分配<br>精簡字幕與旁白初稿</div></div>
+    </div>
+    <div class="sub-note">▼ 匯入動態視覺基底與旁白初稿，全面建構聲音敘事骨架 ▼</div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>進入 Google Workspace 多媒體協作引擎（Google Vids）</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-mid">
+    <div class="box-h">【第 13 週核心引擎：Google Vids（Lyria 3 Pro ＋ AI Voiceovers ＋ AI Avatars）】</div>
+    <div class="grid3-mid">
+      <div class="track-card tc-tts">
+        <div class="tc-t">1. TTS 情緒旁白與數位人</div>
+        <ul>
+          <li><b>腳本瘦身</b>：精簡至 120 字內</li>
+          <li><b>呼吸留白</b>：預留 15–20% 停頓氣口</li>
+          <li><b>韻律調校</b>：注入 [pause] 與口語數字</li>
+          <li><b>AI Avatars</b>：選配並鎖定一致聲線</li>
+        </ul>
+      </div>
+      <div class="track-card tc-vids">
+        <div class="tc-t">2. Lyria 3 Pro 原創配樂</div>
+        <ul>
+          <li><b>四維提示</b>：曲風／樂器／BPM／情緒</li>
+          <li><b>分段轉折</b>：懸念衝突 ➔ 溫暖希望</li>
+          <li><b>純器樂防呆</b>：Pure instrumental, no vocals</li>
+          <li><b>預留頻段</b>：room for voiceover</li>
+        </ul>
+      </div>
+      <div class="track-card tc-mix">
+        <div class="tc-t">3. 黃金三層混音與盲測</div>
+        <ul>
+          <li><b>音軌對位</b>：貼合第 12 週動態節奏</li>
+          <li><b>閃避混音</b>：配樂壓低至 15%–25%</li>
+          <li><b>SFX 點綴</b>：1–2 處動作音效強化真實感</li>
+          <li><b>聽覺品管</b>：執行「閉眼聽覺盲測」</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「Lyria 無版權原創配樂軌 ＋ TTS 情緒旁白軌 ＋ 三層混音專案」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-bot">
+    <div class="box-h">【下游承接與跨週延伸（第 14～16 週剪輯合成與 Demo Day）】</div>
+    <div class="bot-p">將本週完成的音訊敘事專案與第 12 週動態片段導入 <b>第 14 週（Veo 3.1 高階擴充、Mockup 生活情境合成與 Scenebuilder 剪輯）</b>，<br>搭配第 10 週活動網頁與第 11 週社群圖卡，完成第 15–16 週全案打磨與 Demo Day 正式展演！</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line {
+  width: 2.5px;
+  height: 14px;
+  background: #334155;
+}
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.sec-h { font-size: 16px; font-weight: 700; color: #1e293b; margin: 4px 0 10px 0; border-left: 5px solid #2563eb; padding-left: 10px; }
+.shots { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 18px; }
+.shot-card { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 12px; padding: 10px; text-align: center; }
+.shot-svg { background: #f1f5f9; border-radius: 8px; height: 95px; display: flex; align-items: center; justify-content: center; margin-bottom: 8px; border: 1px solid #e2e8f0; }
+.shot-name { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 4px; }
+.shot-desc { font-size: 12px; line-height: 1.45; color: #475569; }
+.bottom-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 16px; }
+.panel { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 14px 16px; }
+.ang-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.ang-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; }
+.ang-t { font-size: 13.5px; font-weight: 700; color: #1d4ed8; margin-bottom: 4px; }
+.ang-b { font-size: 12.5px; line-height: 1.5; color: #334155; }
+.rule-box { background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 10px; padding: 12px 14px; margin-top: 8px; }
+.rule-t { font-size: 14px; font-weight: 700; color: #b45309; margin-bottom: 6px; }
+.rule-b { font-size: 13px; line-height: 1.55; color: #451a03; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【分鏡鏡頭語言矩陣：五大景別、拍攝角度與 180 度連續性原則】</div>
+  <div class="sec-h">一、景別距離光譜（Shot Sizes）：決定觀眾看見「環境」還是「情緒」</div>
+  <div class="shots">
+    <div class="shot-card">
+      <div class="shot-svg">
+        <svg viewBox="0 0 140 85" width="130" height="80">
+          <rect x="4" y="4" width="132" height="77" rx="4" fill="#dbeafe" stroke="#64748b"/>
+          <path d="M4 62 Q40 48 80 58 T136 52 L136 81 L4 81 Z" fill="#93c5fd"/>
+          <circle cx="70" cy="48" r="3" fill="#1e293b"/>
+          <line x1="70" y1="51" x2="70" y2="62" stroke="#1e293b" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="shot-name">遠景 (EWS / WS)</div>
+      <div class="shot-desc">交代空間規模與環境全貌（如校園垃圾場、廣闊農田），常用於建立場域定場鏡頭。</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-svg">
+        <svg viewBox="0 0 140 85" width="130" height="80">
+          <rect x="4" y="4" width="132" height="77" rx="4" fill="#e0f2fe" stroke="#64748b"/>
+          <circle cx="70" cy="24" r="9" fill="#334155"/>
+          <path d="M53 35 Q70 32 87 35 L90 78 L50 78 Z" fill="#475569"/>
+        </svg>
+      </div>
+      <div class="shot-name">中景 (MS)</div>
+      <div class="shot-desc">腰部以上構圖，平衡人物動作與周遭道具互動，是推進劇情的標準敘事景別。</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-svg">
+        <svg viewBox="0 0 140 85" width="130" height="80">
+          <rect x="4" y="4" width="132" height="77" rx="4" fill="#fef3c7" stroke="#64748b"/>
+          <circle cx="70" cy="34" r="15" fill="#334155"/>
+          <path d="M40 56 Q70 48 100 56 L104 81 L36 81 Z" fill="#475569"/>
+        </svg>
+      </div>
+      <div class="shot-name">中特寫 (MCU)</div>
+      <div class="shot-desc">胸部以上構圖，聚焦人物表情微變化與對白神態，建立觀眾與主角的親近感。</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-svg">
+        <svg viewBox="0 0 140 85" width="130" height="80">
+          <rect x="4" y="4" width="132" height="77" rx="4" fill="#fee2e2" stroke="#64748b"/>
+          <circle cx="70" cy="42" r="24" fill="#334155"/>
+          <circle cx="61" cy="38" r="2.8" fill="#fff"/>
+          <circle cx="79" cy="38" r="2.8" fill="#fff"/>
+        </svg>
+      </div>
+      <div class="shot-name">特寫 (CU)</div>
+      <div class="shot-desc">臉部滿框或關鍵動作聚焦，放大眼淚、猶豫或驚訝，引發高度情感共鳴。</div>
+    </div>
+    <div class="shot-card">
+      <div class="shot-svg">
+        <svg viewBox="0 0 140 85" width="130" height="80">
+          <rect x="4" y="4" width="132" height="77" rx="4" fill="#dcfce7" stroke="#64748b"/>
+          <ellipse cx="70" cy="43" rx="34" ry="20" fill="#16a34a" opacity="0.25" stroke="#15803d" stroke-width="2"/>
+          <circle cx="70" cy="43" r="10" fill="#15803d"/>
+        </svg>
+      </div>
+      <div class="shot-name">大特寫 (ECU)</div>
+      <div class="shot-desc">放大單一物品細節（如塑膠微粒、蔬菜傷痕、手機螢幕倒數），打造極致鉤子。</div>
+    </div>
+  </div>
+  <div class="bottom-grid">
+    <div class="panel">
+      <div class="sec-h" style="margin-top:0;">二、拍攝角度（Camera Angles）：塑造心理權力與視角</div>
+      <div class="ang-grid">
+        <div class="ang-item"><div class="ang-t">平視角（Eye-Level）</div><div class="ang-b">與主角視線等高，傳遞平實、日常與零距離的同理感受。</div></div>
+        <div class="ang-item"><div class="ang-t">低角度仰拍（Low Angle）</div><div class="ang-b">由下往上拍攝，賦予主體壓迫感、英雄氣勢或莊嚴力量。</div></div>
+        <div class="ang-item"><div class="ang-t">高角度俯拍（High Angle）</div><div class="ang-b">由上往下俯視，突顯主角無助孤立，或展示整體混亂環境。</div></div>
+        <div class="ang-item"><div class="ang-t">主觀視角（POV / OTS）</div><div class="ang-b">借代主角雙眼或過肩視線，讓觀眾直接走進現場做出選擇。</div></div>
+      </div>
+    </div>
+    <div class="panel">
+      <div class="sec-h" style="margin-top:0; border-color:#d97706;">三、跨格剪輯連續性防呆線</div>
+      <div class="rule-box">
+        <div class="rule-t">180 度軸線原則（180-Degree Rule）</div>
+        <div class="rule-b">同一場戲中，攝影機應保持在主角視線或動線軸線的<b>同一側</b>。若上一格主角面向右側拿取食材，下一格不可突然跳到對側變成面向左側，否則會造成觀眾方向錯亂。</div>
+      </div>
+      <div class="rule-box" style="background:#eff6ff; border-color:#3b82f6;">
+        <div class="rule-t" style="color:#1d4ed8;">光影與色票連貫（DNA Continuity）</div>
+        <div class="rule-b" style="color:#1e3a8a;">相鄰分鏡需維持同一光源方向與色溫（承接第 11 週 Business DNA），避免前一格暖陽、下一格冷白螢光。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

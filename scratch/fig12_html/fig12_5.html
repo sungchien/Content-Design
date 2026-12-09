@@ -1,0 +1,116 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line {
+  width: 2.5px;
+  height: 14px;
+  background: #334155;
+}
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.flow4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.step { background: #ffffff; border-radius: 14px; padding: 14px 14px; position: relative; }
+.st1 { border: 2px solid #ea580c; background: #fffaf5; }
+.st2 { border: 2px solid #2563eb; background: #f5f9ff; }
+.st3 { border: 2px solid #0891b2; background: #ecfeff; }
+.st4 { border: 2px solid #16a34a; background: #f4fbf7; }
+.st-num { display: inline-block; font-size: 12px; font-weight: 700; color: #fff; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+.st1 .st-num { background: #ea580c; }
+.st2 .st-num { background: #2563eb; }
+.st3 .st-num { background: #0891b2; }
+.st4 .st-num { background: #16a34a; }
+.st-t { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.st-b { font-size: 13px; line-height: 1.55; color: #334155; }
+.compare { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.cbox { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 15px 18px; }
+.cbox-h { font-size: 15.5px; font-weight: 700; color: #1e293b; margin-bottom: 8px; border-left: 5px solid #2563eb; padding-left: 10px; }
+.cbox p { font-size: 13.5px; line-height: 1.6; color: #334155; margin-bottom: 8px; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill { background: #eff6ff; border: 1px solid #93c5fd; color: #1d4ed8; font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 8px; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【Google Flow：Inpainting 局部修復與靜態轉動畫雙重工作流】</div>
+  <div class="flow4">
+    <div class="step st1">
+      <div class="st-num">步驟 1：瑕疵盤點</div>
+      <div class="st-t">檢視待修整之分鏡格</div>
+      <div class="st-b">鎖定分鏡生成時出現的手指變形、背景雜物或字卡區干擾，避免整張重算破壞主角臉孔一致性。</div>
+    </div>
+    <div class="step st2">
+      <div class="st-num">步驟 2：遮罩重繪</div>
+      <div class="st-t">Inpainting 局部精修</div>
+      <div class="st-b">用筆刷僅塗抹異常區域（Mask），下達正向置換描述（如「乾淨木桌面」），保住 90% 原構圖與光影。</div>
+    </div>
+    <div class="step st3">
+      <div class="st-num">步驟 3：動態喚醒</div>
+      <div class="st-t">選用合適轉動態模式</div>
+      <div class="st-b">依分鏡任務選擇「單圖微動態」烘托情緒，或「首尾影格（Frames to Video）」銜接兩格連續動作。</div>
+    </div>
+    <div class="step st4">
+      <div class="st-num">步驟 4：物理品管</div>
+      <div class="st-t">運鏡與精華秒數裁剪</div>
+      <div class="st-b">檢視 4–8 秒成片中手部、文字與道具是否穩定，截取最穩定的前 3–4 秒匯出作為第 13–14 週音畫基底。</div>
+    </div>
+  </div>
+  <div class="compare">
+    <div class="cbox">
+      <div class="cbox-h">模式 A：單圖轉動畫（Image-to-Video）</div>
+      <p><b>適用情境：</b>單一情緒定格（如《全家福》眨眼呼吸、熱湯冒煙、樹葉微風擺動）。只需上傳一張精修分鏡，透過運鏡提示詞控制攝影機移動方向與主體動作幅度。</p>
+      <div class="tag-row">
+        <span class="pill">Slow Push-in（緩推聚焦）</span>
+        <span class="pill">Gentle Pan（水平橫搖）</span>
+        <span class="pill">Subtle Motion（微動態呼吸）</span>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="cbox-h" style="border-color:#0891b2;">模式 B：首尾影格橋接（Frames to Video）</div>
+      <p><b>適用情境：</b>有明確前後狀態變化的相鄰分鏡（如「格 3 拿起彎曲紅蘿蔔」過渡到「格 4 切菜備料」）。在 Flow 指定 Start Frame 與 End Frame，讓模型自動補齊中間流暢動作。</p>
+      <div class="tag-row">
+        <span class="pill" style="background:#ecfeff; border-color:#67e8f9; color:#0e7490;">Start Frame 起點鎖定</span>
+        <span class="pill" style="background:#ecfeff; border-color:#67e8f9; color:#0e7490;">End Frame 終點鎖定</span>
+        <span class="pill" style="background:#ecfeff; border-color:#67e8f9; color:#0e7490;">Seamless Transition</span>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

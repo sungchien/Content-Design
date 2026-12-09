@@ -1,0 +1,109 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.timeline { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; }
+.track-row { display: grid; grid-template-columns: 230px 1fr; gap: 14px; align-items: center; margin-bottom: 14px; }
+.track-row:last-child { margin-bottom: 0; }
+.t-lbl { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; }
+.t-name { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+.t-desc { font-size: 12px; color: #475569; line-height: 1.45; }
+.lane { background: #f1f5f9; border: 1px solid #cbd5e1; border-radius: 10px; height: 74px; padding: 8px 12px; display: flex; align-items: center; position: relative; overflow: hidden; }
+.vo-seg { height: 42px; border-radius: 8px; background: #2563eb; color: #fff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 5px rgba(37,99,235,0.25); }
+.gap { height: 42px; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: #64748b; font-weight: 700; border: 1.5px dashed #94a3b8; border-radius: 8px; background: #ffffff; }
+.sfx-seg { height: 34px; border-radius: 8px; background: #059669; color: #fff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; padding: 0 10px; }
+.note-bar { margin-top: 16px; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 12px 16px; font-size: 13.5px; line-height: 1.6; color: #451a03; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【短影音聲音設計黃金三層與 Audio Ducking（閃避混音）示意圖】</div>
+  <div class="timeline">
+    <div class="track-row">
+      <div class="t-lbl">
+        <div class="t-name" style="color:#1d4ed8;">音軌 1：TTS 情緒旁白（主聲）</div>
+        <div class="t-desc">核心說服語言與數據傳遞；適度保留 15–20% 停頓呼吸空間</div>
+      </div>
+      <div class="lane" style="gap: 10px;">
+        <div class="vo-seg" style="width: 18%;">Hook 反問（3s）</div>
+        <div class="gap" style="width: 8%;">呼吸 0.8s</div>
+        <div class="vo-seg" style="width: 34%;">痛點鋪陳 ＋ 30% 數據重音</div>
+        <div class="gap" style="width: 8%;">轉折停頓</div>
+        <div class="vo-seg" style="width: 32%;">解方翻轉 ＋ 網頁 CTA</div>
+      </div>
+    </div>
+    <div class="track-row">
+      <div class="t-lbl">
+        <div class="t-name" style="color:#b45309;">音軌 2：Lyria 3 Pro 原創配樂</div>
+        <div class="t-desc">人聲發聲時自動壓低音量（Ducking），停頓時溫柔推升</div>
+      </div>
+      <div class="lane" style="padding: 4px 10px; background: #fff7ed; border-color: #fdba74;">
+        <svg viewBox="0 0 800 62" width="100%" height="62" preserveAspectRatio="none">
+          <path d="M 0 55 L 0 26 L 140 42 L 155 16 L 205 16 L 220 42 L 470 42 L 485 18 L 535 18 L 550 40 L 740 34 L 760 12 L 800 12 L 800 55 Z" fill="#f59e0b" opacity="0.32"/>
+          <path d="M 0 26 L 140 42 L 155 16 L 205 16 L 220 42 L 470 42 L 485 18 L 535 18 L 550 40 L 740 34 L 760 12 L 800 12" fill="none" stroke="#d97706" stroke-width="3"/>
+          <text x="80" y="34" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">Ducking 降壓 (-12dB)</text>
+          <text x="180" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">呼吸抬升</text>
+          <text x="345" y="36" text-anchor="middle" font-size="11.5" font-weight="700" fill="#9a3412">人聲主導區：配樂穩定墊底不搶戲</text>
+          <text x="510" y="13" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">轉折推升</text>
+          <text x="772" y="32" text-anchor="middle" font-size="11" font-weight="700" fill="#b45309">收尾揚起</text>
+        </svg>
+      </div>
+    </div>
+    <div class="track-row">
+      <div class="t-lbl">
+        <div class="t-name" style="color:#047857;">音軌 3：環境與動作音效（SFX）</div>
+        <div class="t-desc">點綴物理真實感（丟棄聲、切菜聲、提示音），切忌過密吵雜</div>
+      </div>
+      <div class="lane" style="justify-content: space-between; background: #ecfdf5; border-color: #6ee7b7;">
+        <div class="sfx-seg">垃圾袋摩擦 / 碰撞聲</div>
+        <div class="sfx-seg" style="background:#0d9488;">手機提示音 / 嘆氣</div>
+        <div class="sfx-seg">清脆切菜與滾水沸騰</div>
+        <div class="sfx-seg" style="background:#0d9488;">輕快點擊轉場音</div>
+      </div>
+    </div>
+  </div>
+  <div class="note-bar">
+    <b>實務混音黃金原則：</b>在手機外放喇叭下，人聲清晰度永遠高於配樂華麗度！若 TTS 旁白與 Lyria 配樂發生頻率打架，請在 Google Vids 音軌設定將背景音樂音量調降至 <b>15%～25%</b>（或開啟自動閃避 Ducking），並避免選用「帶有人聲合唱」的純歌曲作為旁白襯底。
+  </div>
+</div>
+</body></html>

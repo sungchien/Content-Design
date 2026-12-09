@@ -1,0 +1,126 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line {
+  width: 2.5px;
+  height: 14px;
+  background: #334155;
+}
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.curve-wrap {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 18px 22px 12px 22px;
+  margin-bottom: 18px;
+}
+.curve-label { font-size: 14px; font-weight: 700; color: #334155; margin-bottom: 6px; }
+.acts { display: grid; grid-template-columns: 1fr 1.35fr 1fr; gap: 16px; }
+.act { border-radius: 14px; padding: 16px 18px; background: #ffffff; }
+.act1 { border: 2px solid #ea580c; background: #fff7ed; }
+.act2 { border: 2px solid #2563eb; background: #eff6ff; }
+.act3 { border: 2px solid #059669; background: #ecfdf5; }
+.badge { display: inline-block; font-size: 12.5px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; margin-bottom: 8px; }
+.act1 .badge { background: #ea580c; }
+.act2 .badge { background: #2563eb; }
+.act3 .badge { background: #059669; }
+.act-t { font-size: 16.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px; }
+.act p { font-size: 13.5px; line-height: 1.6; color: #334155; margin-bottom: 8px; }
+.act .tag { font-size: 12.5px; font-weight: 700; color: #475569; background: rgba(255,255,255,0.85); padding: 6px 10px; border-radius: 8px; border: 1px dashed #94a3b8; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【30–60 秒 SDGs 倡議短片：三幕式敘事結構與情感張力曲線】</div>
+  <div class="curve-wrap">
+    <div class="curve-label">觀眾注意力與情感張力變化（對應第 1 週《全家福》同理心三階法則：感知 Feel ➔ 理解 Understand ➔ 行動 Act）</div>
+    <svg viewBox="0 0 1000 185" width="100%" height="185">
+      <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#ea580c"/>
+          <stop offset="55%" stop-color="#2563eb"/>
+          <stop offset="100%" stop-color="#059669"/>
+        </linearGradient>
+      </defs>
+      <!-- Grid lines -->
+      <line x1="40" y1="155" x2="970" y2="155" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="290" y1="15" x2="290" y2="155" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5"/>
+      <line x1="710" y1="15" x2="710" y2="155" stroke="#cbd5e1" stroke-dasharray="5,5" stroke-width="1.5"/>
+      <!-- Tension curve -->
+      <path d="M 55 130 C 120 45, 190 45, 270 85 C 370 130, 520 25, 690 22 C 770 20, 845 75, 955 55" fill="none" stroke="url(#grad)" stroke-width="5" stroke-linecap="round"/>
+      <!-- Key points -->
+      <circle cx="155" cy="57" r="7" fill="#ea580c"/>
+      <text x="155" y="38" text-anchor="middle" font-size="13" font-weight="700" fill="#c2410c">黃金 3 秒鉤子高峰</text>
+      <circle cx="515" cy="68" r="7" fill="#2563eb"/>
+      <text x="515" y="102" text-anchor="middle" font-size="13" font-weight="700" fill="#1d4ed8">痛點深化與數據衝擊</text>
+      <circle cx="690" cy="22" r="8" fill="#1d4ed8"/>
+      <text x="690" y="13" text-anchor="middle" font-size="13" font-weight="700" fill="#1e40af">情緒最高峰 / 轉折點</text>
+      <circle cx="945" cy="56" r="7" fill="#059669"/>
+      <text x="875" y="105" text-anchor="middle" font-size="13" font-weight="700" fill="#047857">希望感釋放 ＋ 明確 CTA</text>
+      <!-- Time axis -->
+      <text x="165" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">0–5 秒（約 2 格分鏡）</text>
+      <text x="500" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">6–40 秒（約 3–4 格分鏡）</text>
+      <text x="840" y="175" text-anchor="middle" font-size="13" font-weight="700" fill="#475569">41–60 秒（約 2 格分鏡）</text>
+    </svg>
+  </div>
+  <div class="acts">
+    <div class="act act1">
+      <div class="badge">第一幕：感知 Feel（0–5 秒）</div>
+      <div class="act-t">黃金 3 秒鉤子與微觀衝突</div>
+      <p>捨棄緩慢的 Logo 片頭與說教旁白，直接用「視覺反差」或「生活痛點特寫」開場，在滑動螢幕的 3 秒內留住目標受眾。</p>
+      <div class="tag">常用鏡位：ECU 大特寫、低角度震撼構圖、反問字幕</div>
+    </div>
+    <div class="act act2">
+      <div class="badge">第二幕：理解 Understand（6–40 秒）</div>
+      <div class="act-t">情境推演與第 5 週數據轉折</div>
+      <p>跟隨同一位主角經歷生活困境，自然帶入第 5 週 NotebookLM 萃取的量化事實，讓觀眾看清「個人日常與永續危機」的因果鏈。</p>
+      <div class="tag">常用鏡位：MS 中景互動、POV 主觀視角、對比剪輯</div>
+    </div>
+    <div class="act act3">
+      <div class="badge">第三幕：行動 Act（41–60 秒）</div>
+      <div class="act-t">解方翻轉與網頁階梯 CTA</div>
+      <p>給出具體且低門檻的改變畫面，光影由冷暗轉向品牌 Business DNA 暖色調，最後定格導流至第 10 週活動網頁完成承諾。</p>
+      <div class="tag">常用鏡位：MCU 微笑眼神光、WS 開闊願景、CTA 卡片</div>
+    </div>
+  </div>
+</div>
+</body></html>

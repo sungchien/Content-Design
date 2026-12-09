@@ -1,0 +1,100 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line {
+  width: 2.5px;
+  height: 14px;
+  background: #334155;
+}
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.stage { border-radius: 14px; padding: 16px 20px; background: #ffffff; }
+.s1 { border: 2px solid #ea580c; background: #fffaf5; }
+.s2 { border: 2.5px solid #2563eb; background: #f5f9ff; }
+.s3 { border: 2px solid #d97706; background: #fffdf2; }
+.s4 { border: 2px solid #16a34a; background: #f4fbf7; }
+.s-title { font-size: 16.5px; font-weight: 700; margin-bottom: 8px; }
+.s1 .s-title { color: #c2410c; }
+.s2 .s-title { color: #1d4ed8; }
+.s3 .s-title { color: #b45309; }
+.s4 .s-title { color: #15803d; }
+.stage ul { list-style: none; font-size: 14px; line-height: 1.65; color: #1f2937; }
+.stage li::before { content: "• "; font-weight: bold; }
+.warn { display: inline-block; background: #fee2e2; color: #991b1b; font-size: 12.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; margin-left: 6px; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【Google Flow（Storyboard Studio）四階段一致性分鏡工作流】</div>
+  <div class="stage s1">
+    <div class="s-title">階段一：劇本結構化拆解與匯入（Script Breakdown &amp; Import）</div>
+    <ul>
+      <li>先透過 <b>Gemini</b> 將第 9 週企劃書與 Persona 故事改寫為 6～8 格三幕式分場劇本（含場次、景別、動作與對白）。</li>
+      <li>將劇本貼入 <b>Google Flow Storyboard Studio</b>，啟動自動解析（AutoFill Breakdown），切分出各場分鏡架構。</li>
+    </ul>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>先停下來！切勿直接點擊全部生成圖像</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="stage s2">
+    <div class="s-title">階段二：Ingredients 資產鎖定與去重（Assets Lock &amp; Deduplication）<span class="warn">防漂移核心關鍵</span></div>
+    <ul>
+      <li>檢查 Assets 面板中的 <b>Characters / Locations / Props</b>，刪除因綽號或代名詞產生的重複角色條目（如合併「主角」與「小美」）。</li>
+      <li>撰寫不可變的 <b>主體錨定字串（Anchor Prompt Formula）</b>，鎖定固定年齡、髮型、五官特徵、服裝款式與關鍵道具。</li>
+      <li>上傳第 4 週主視覺角色或於 Flow 先生成正面標準設定圖作為 <b>Ingredients 參考資產</b>（綁定前先確認參考圖無瑕疵），並對齊第 11 週 DNA 色調。</li>
+    </ul>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>將單一主體資產綁定至所有對應分鏡格</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="stage s3">
+    <div class="s-title">階段三：前置錨定提示詞與逐格分鏡生成（Front-loaded Panel Generation）</div>
+    <ul>
+      <li>在每一格分鏡的 Prompt 最開頭強制置入 <b>[Master Anchor String]</b>，後方再接續「景別＋角度＋動作＋光影氛圍」。</li>
+      <li>逐格生成並即時微調構圖（保持 9:16 豎屏或 16:9 橫屏統一比例），確保人物視線與 180 度空間方向連貫。</li>
+    </ul>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>全套 6～8 格分鏡圖輸出與品質把關</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="stage s4">
+    <div class="s-title">階段四：跨格一致性審查與修圖動態化交接（Consistency Audit &amp; Motion）</div>
+    <ul>
+      <li>逐格並排檢視服裝細節、道具造型與環境色溫，並邀請鄰組執行<b>「靜音看圖盲測」</b>驗證故事自明性。</li>
+      <li>標記局部瑕疵並隨即於 Google Flow 執行 <b>Inpainting 修整</b> 與 <b>圖轉動畫 / Frames to Video</b> 動態鏡頭生成。</li>
+    </ul>
+  </div>
+</div>
+</body></html>

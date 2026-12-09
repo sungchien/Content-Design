@@ -1,8 +1,16 @@
+import os
 import subprocess
 from pathlib import Path
 from PIL import Image, ImageChops
 
-CHROME_PATH = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
+CHROME_PATH = next(
+    (p for p in [
+        r"C:\Program Files\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+        r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
+    ] if os.path.exists(p)),
+    r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
+)
 OUT_DIR = Path("img")
 TMP_DIR = Path("scratch/fig13_html")
 OUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -70,59 +78,71 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 .mini-t {{ font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }}
 .mini-b {{ font-size: 13px; line-height: 1.5; color: #475569; }}
 .sub-note {{ text-align: center; font-size: 13.5px; color: #334155; margin-top: 12px; font-weight: 600; }}
-.grid2 {{ display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }}
-.track-card {{ border-radius: 12px; padding: 15px 18px; background: #ffffff; }}
-.tc-flow {{ border: 2px solid #0284c7; }}
+.grid3-mid {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }}
+.track-card {{ border-radius: 12px; padding: 14px 16px; background: #ffffff; }}
 .tc-vids {{ border: 2px solid #d97706; }}
-.tc-t {{ font-size: 16px; font-weight: 700; text-align: center; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid #e2e8f0; }}
-.tc-flow .tc-t {{ color: #0369a1; }}
+.tc-tts {{ border: 2px solid #2563eb; }}
+.tc-mix {{ border: 2px solid #059669; }}
+.tc-t {{ font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }}
 .tc-vids .tc-t {{ color: #b45309; }}
-.track-card ul {{ list-style: none; font-size: 13.5px; line-height: 1.7; color: #334155; }}
+.tc-tts .tc-t {{ color: #1d4ed8; }}
+.tc-mix .tc-t {{ color: #047857; }}
+.track-card ul {{ list-style: none; font-size: 13px; line-height: 1.65; color: #334155; }}
 .track-card li::before {{ content: "• "; font-weight: bold; }}
-.tc-flow li::before {{ color: #0284c7; }}
 .tc-vids li::before {{ color: #d97706; }}
+.tc-tts li::before {{ color: #2563eb; }}
+.tc-mix li::before {{ color: #059669; }}
 .bot-p {{ text-align: center; font-size: 14.5px; line-height: 1.65; color: #4c1d95; }}
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【第十三週：專案上下游資產與視聽動態化雙軌管線架構】</div>
+  <div class="pill-title">【第十三週：專案上下游資產與 Google Vids 聲音敘事管線架構】</div>
   <div class="box box-top">
     <div class="box-h">【上游資產整合輸入（第 4 週 ～ 第 12 週累積成果）】</div>
     <div class="grid4">
-      <div class="mini"><div class="mini-t">第 4 &amp; 11 週：視覺基因</div><div class="mini-b">S-S-L-M 寫實質感<br>Business DNA 品牌色調</div></div>
-      <div class="mini"><div class="mini-t">第 7 &amp; 9 週：策略與倫理</div><div class="mini-b">Persona 情感語氣設定<br>SynthID 透明揭露原則</div></div>
-      <div class="mini hl"><div class="mini-t">第 12 週：一致性分鏡圖</div><div class="mini-b">6～8 格定稿影格圖檔<br>待修整格號與動態標註</div></div>
+      <div class="mini"><div class="mini-t">第 4 &amp; 11 週：品牌基因</div><div class="mini-b">Business DNA 品牌語氣<br>Tone of Voice 與受眾調性</div></div>
+      <div class="mini"><div class="mini-t">第 6 &amp; 7 週：智財與倫理</div><div class="mini-b">免版權原創音樂規範<br>事實數據零偽造原則</div></div>
+      <div class="mini hl"><div class="mini-t">第 12 週：精修分鏡與動態</div><div class="mini-b">Inpainting 精修定稿圖<br>3～4 段穩定動態片段</div></div>
       <div class="mini hl"><div class="mini-t">第 12 週：旁白與腳本</div><div class="mini-b">三幕式分場秒數分配<br>精簡字幕與旁白初稿</div></div>
     </div>
-    <div class="sub-note">▼ 靜態分鏡與文字草稿分流進入「視覺動態引擎」與「聲音敘事引擎」 ▼</div>
+    <div class="sub-note">▼ 匯入動態視覺基底與旁白初稿，全面建構聲音敘事骨架 ▼</div>
   </div>
-  <div class="arrow-block"><div class="arrow-line"></div><div>雙軌視聽並進製作（Visual Motion ＋ Audio Storytelling）</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>進入 Google Workspace 多媒體協作引擎（Google Vids）</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-mid">
-    <div class="box-h">【第 13 週雙核心引擎：Google Flow（視覺修整與動畫）× Google Vids（配樂與旁白）】</div>
-    <div class="grid2">
-      <div class="track-card tc-flow">
-        <div class="tc-t">軌道 A：Google Flow 圖像編修與動態化</div>
+    <div class="box-h">【第 13 週核心引擎：Google Vids（Lyria 3 Pro ＋ AI Voiceovers ＋ AI Avatars）】</div>
+    <div class="grid3-mid">
+      <div class="track-card tc-tts">
+        <div class="tc-t">1. TTS 情緒旁白與數位人</div>
         <ul>
-          <li><b>Inpainting 局部修復</b>：筆刷遮罩消除瑕疵、替換破損道具</li>
-          <li><b>單圖轉動態（Image-to-Video）</b>：注入呼吸感微動與運鏡指令</li>
-          <li><b>首尾影格橋接（Frames to Video）</b>：銜接相鄰分鏡流暢過場</li>
-          <li><b>物理穩定品管</b>：檢核五官不變形、手部無閃爍扭曲</li>
+          <li><b>腳本瘦身</b>：精簡至 120 字內</li>
+          <li><b>呼吸留白</b>：預留 15–20% 停頓氣口</li>
+          <li><b>韻律調校</b>：注入 [pause] 與口語數字</li>
+          <li><b>AI Avatars</b>：選配並鎖定一致聲線</li>
         </ul>
       </div>
       <div class="track-card tc-vids">
-        <div class="tc-t">軌道 B：Google Vids 配樂與 TTS 旁白</div>
+        <div class="tc-t">2. Lyria 3 Pro 原創配樂</div>
         <ul>
-          <li><b>Lyria 3 Pro 原創配樂</b>：依三幕情緒生成無版權 BGM（零侵權）</li>
-          <li><b>TTS 情緒旁白調校</b>：注入語氣標記、停頓節奏與重音控制</li>
-          <li><b>AI 數位人（選用）</b>：一致化主播口播或收尾行動呼籲</li>
-          <li><b>三層混音與閃避（Ducking）</b>：確保人聲旁白清晰穿透配樂</li>
+          <li><b>四維提示</b>：曲風／樂器／BPM／情緒</li>
+          <li><b>分段轉折</b>：懸念衝突 ➔ 溫暖希望</li>
+          <li><b>純器樂防呆</b>：Pure instrumental, no vocals</li>
+          <li><b>預留頻段</b>：room for voiceover</li>
+        </ul>
+      </div>
+      <div class="track-card tc-mix">
+        <div class="tc-t">3. 黃金三層混音與盲測</div>
+        <ul>
+          <li><b>音軌對位</b>：貼合第 12 週動態節奏</li>
+          <li><b>閃避混音</b>：配樂壓低至 15%–25%</li>
+          <li><b>SFX 點綴</b>：1–2 處動作音效強化真實感</li>
+          <li><b>聽覺品管</b>：執行「閉眼聽覺盲測」</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「精修動態鏡頭片段 ＋ Lyria 無版權配樂軌 ＋ TTS 情緒旁白軌」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「Lyria 無版權原創配樂軌 ＋ TTS 情緒旁白軌 ＋ 三層混音專案」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-bot">
-    <div class="box-h">【下游承接與跨週延伸（第 14～16 週剪輯後製與 Demo Day）】</div>
-    <div class="bot-p">將本週產製的動態視聽素材包導入 <b>第 14 週 Google Flow（Veo 3.1 高階擴充、Mockup 生活情境合成與 Scenebuilder 剪輯）</b>，<br>並搭配第 10 週活動網頁與第 11 週社群圖卡，完成第 15–16 週全案打磨與 Demo Day 正式展演！</div>
+    <div class="box-h">【下游承接與跨週延伸（第 14～16 週剪輯合成與 Demo Day）】</div>
+    <div class="bot-p">將本週完成的音訊敘事專案與第 12 週動態片段導入 <b>第 14 週（Veo 3.1 高階擴充、Mockup 生活情境合成與 Scenebuilder 剪輯）</b>，<br>搭配第 10 週活動網頁與第 11 週社群圖卡，完成第 15–16 週全案打磨與 Demo Day 正式展演！</div>
   </div>
 </div>
 </body></html>"""
@@ -320,9 +340,9 @@ HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 
 HTML_FIG5 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CSS}
 .gantt-box {{ background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }}
-.axis {{ display: grid; grid-template-columns: 295px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }}
+.axis {{ display: grid; grid-template-columns: 300px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }}
 .axis div:not(:first-child) {{ text-align: center; border-left: 1px dashed #cbd5e1; }}
-.row {{ display: grid; grid-template-columns: 295px 1fr; align-items: center; margin-bottom: 16px; }}
+.row {{ display: grid; grid-template-columns: 300px 1fr; align-items: center; margin-bottom: 16px; }}
 .row:last-child {{ margin-bottom: 0; }}
 .r-lbl {{ padding-right: 14px; }}
 .r-t {{ font-size: 14.5px; font-weight: 700; color: #0f172a; }}
@@ -330,12 +350,12 @@ HTML_FIG5 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 .track {{ position: relative; height: 40px; background: repeating-linear-gradient(to right, #f8fafc, #f8fafc calc(25% - 1px), #e2e8f0 calc(25% - 1px), #e2e8f0 25%); border-radius: 8px; border: 1px solid #e2e8f0; }}
 .bar {{ position: absolute; top: 5px; height: 28px; border-radius: 6px; color: #ffffff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }}
 .b1 {{ left: 0%; width: 25%; background: #2563eb; }}
-.b2 {{ left: 25%; width: 33.33%; background: #0891b2; }}
-.b3 {{ left: 58.33%; width: 25%; background: #d97706; }}
+.b2 {{ left: 25%; width: 25%; background: #d97706; }}
+.b3 {{ left: 50%; width: 33.33%; background: #0891b2; }}
 .b4 {{ left: 83.33%; width: 16.67%; background: #16a34a; }}
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘四大任務進度甘特圖】</div>
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘 Google Vids 四大任務進度甘特圖】</div>
   <div class="gantt-box">
     <div class="axis">
       <div>工作坊階段任務與主要負責角色</div>
@@ -345,19 +365,19 @@ HTML_FIG5 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
       <div>45 – 60 分鐘</div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務一：Inpainting 分鏡瑕疵修復</div><div class="r-sub">視覺總監主導（局部遮罩修補第 12 週缺陷）</div></div>
-      <div class="track"><div class="bar b1">15 min｜局部修復</div></div>
+      <div class="r-lbl"><div class="r-t">任務一：旁白瘦身與 TTS 語音生成</div><div class="r-sub">內容策略師主導（&lt;120 字＋呼吸標記＋數位人）</div></div>
+      <div class="track"><div class="bar b1">15 min｜TTS 與旁白</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務二：靜態圖轉動畫與影格橋接</div><div class="r-sub">影音製作主導（產出 3–4 段核心動態鏡頭）</div></div>
-      <div class="track"><div class="bar b2">20 min｜動態生成與運鏡</div></div>
+      <div class="r-lbl"><div class="r-t">任務二：Lyria 3 Pro 三幕式原創配樂</div><div class="r-sub">影音製作主導（純器樂無唱詞＋情緒轉折）</div></div>
+      <div class="track"><div class="bar b2">15 min｜原創配樂</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務三：Lyria 配樂與 TTS 旁白</div><div class="r-sub">內容策略師主導（原創無版權音樂＋人聲調校）</div></div>
-      <div class="track"><div class="bar b3">15 min｜配樂與旁白</div></div>
+      <div class="r-lbl"><div class="r-t">任務三：黃金三層混音與 Ducking</div><div class="r-sub">影音與視覺協作（對位＋SFX＋15%–25% 降壓）</div></div>
+      <div class="track"><div class="bar b3">20 min｜混音與閃避調校</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務四：閉眼聽覺盲測與教師簽章</div><div class="r-sub">PM 主導（音畫對位試播＋實作單查核簽章）</div></div>
+      <div class="r-lbl"><div class="r-t">任務四：閉眼聽覺盲測與教師簽章</div><div class="r-sub">PM 主導（純聽覺互評＋實作單查核簽章）</div></div>
       <div class="track"><div class="bar b4">10 min｜盲測簽核</div></div>
     </div>
   </div>
@@ -366,10 +386,9 @@ HTML_FIG5 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 
 FIGS = [
     ("fig13_1", HTML_FIG1, 1200, 960),
-    ("fig13_2", HTML_FIG2, 1200, 760),
-    ("fig13_3", HTML_FIG3, 1200, 720),
-    ("fig13_4", HTML_FIG4, 1200, 720),
-    ("fig13_5", HTML_FIG5, 1200, 560),
+    ("fig13_2", HTML_FIG3, 1200, 720),
+    ("fig13_3", HTML_FIG4, 1200, 720),
+    ("fig13_4", HTML_FIG5, 1200, 560),
 ]
 
 def autocrop(png_path):

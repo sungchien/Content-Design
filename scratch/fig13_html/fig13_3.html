@@ -1,0 +1,102 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.col { background: #ffffff; border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.c1 { border: 2px solid #ea580c; }
+.c2 { border: 2px solid #2563eb; }
+.c3 { border: 2px solid #059669; }
+.col-h { font-size: 16px; font-weight: 700; padding: 8px 12px; border-radius: 10px; text-align: center; color: #fff; }
+.c1 .col-h { background: #ea580c; }
+.c2 .col-h { background: #2563eb; }
+.c3 .col-h { background: #059669; }
+.blk { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 12px; }
+.blk-t { font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 5px; }
+.blk-b { font-size: 12.8px; line-height: 1.55; color: #334155; }
+.prompt-ex { background: #f1f5f9; border-left: 4px solid #64748b; padding: 8px 10px; font-family: Consolas, "Microsoft JhengHei", monospace; font-size: 12px; color: #1e293b; border-radius: 6px; line-height: 1.5; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【Google Vids（Lyria 3 Pro ＋ TTS）三幕式聲音與配樂對位藍圖】</div>
+  <div class="grid3">
+    <div class="col c1">
+      <div class="col-h">第一幕：感知鉤子（0–5 秒）</div>
+      <div class="blk">
+        <div class="blk-t">Lyria 3 Pro 配樂屬性</div>
+        <div class="blk-b"><b>樂器與節奏：</b>極簡懸疑感撥弦、低音鋼琴單音，或輕巧頓點節拍（90–100 BPM），營造懸念。</div>
+      </div>
+      <div class="blk">
+        <div class="blk-t">TTS 旁白調校要訣</div>
+        <div class="blk-b"><b>語氣與斷句：</b>略帶好奇或微反問口吻，開頭留 0.3 秒讓畫面衝擊先出現，句子不超過 15 字。</div>
+      </div>
+      <div class="prompt-ex">「長得不夠直，[pause] 就只能被丟進垃圾桶嗎？」</div>
+    </div>
+    <div class="col c2">
+      <div class="col-h">第二幕：衝突數據（6–40 秒）</div>
+      <div class="blk">
+        <div class="blk-t">Lyria 3 Pro 配樂屬性</div>
+        <div class="blk-b"><b>樂器與節奏：</b>漸進加入原聲木吉他與柔和脈動鼓點（105–115 BPM），純器樂無歌詞（Instrumental）。</div>
+      </div>
+      <div class="blk">
+        <div class="blk-t">TTS 旁白調校要訣</div>
+        <div class="blk-b"><b>語氣與斷句：</b>沈穩同理的敘事聲線，唸到第 5 週量化數據前加入短暫停頓，放慢語速凸顯重量。</div>
+      </div>
+      <div class="prompt-ex">「其實台灣每年有超過 [emphasis] 三成格外品蔬果，營養完全相同卻遭到浪費。」</div>
+    </div>
+    <div class="col c3">
+      <div class="col-h">第三幕：解方行動（41–60 秒）</div>
+      <div class="blk">
+        <div class="blk-t">Lyria 3 Pro 配樂屬性</div>
+        <div class="blk-b"><b>樂器與節奏：</b>轉為明亮溫暖的弦樂合奏、Ukulele 或輕快合成器節拍（120 BPM），傳遞希望感。</div>
+      </div>
+      <div class="blk">
+        <div class="blk-t">TTS 旁白調校要訣</div>
+        <div class="blk-b"><b>語氣與斷句：</b>朝氣親切的邀請口吻，語調上揚帶出第 10 週網頁低門檻 CTA，結尾留白讓音樂收束。</div>
+      </div>
+      <div class="prompt-ex">「三分鐘打造深夜美味！現在就點下方連結，領取本週 300 元宿舍食譜。」</div>
+    </div>
+  </div>
+</div>
+</body></html>

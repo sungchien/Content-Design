@@ -1,0 +1,101 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 700;
+  padding: 11px 32px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line {
+  width: 2.5px;
+  height: 14px;
+  background: #334155;
+}
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.gantt-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }
+.axis { display: grid; grid-template-columns: 300px repeat(6, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13px; font-weight: 700; color: #475569; }
+.axis div:not(:first-child) { text-align: center; border-left: 1px dashed #cbd5e1; }
+.row { display: grid; grid-template-columns: 300px 1fr; align-items: center; margin-bottom: 14px; }
+.row:last-child { margin-bottom: 0; }
+.r-lbl { padding-right: 14px; }
+.r-t { font-size: 14px; font-weight: 700; color: #0f172a; }
+.r-sub { font-size: 12px; color: #64748b; margin-top: 2px; }
+.track { position: relative; height: 38px; background: repeating-linear-gradient(to right, #f8fafc, #f8fafc calc(16.666% - 1px), #e2e8f0 calc(16.666% - 1px), #e2e8f0 16.666%); border-radius: 8px; border: 1px solid #e2e8f0; }
+.bar { position: absolute; top: 5px; height: 26px; border-radius: 6px; color: #ffffff; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); white-space: nowrap; }
+.b1 { left: 0%; width: 16.67%; background: #2563eb; }
+.b2 { left: 16.67%; width: 16.67%; background: #0284c7; }
+.b3 { left: 33.33%; width: 25%; background: #d97706; }
+.b4 { left: 58.33%; width: 25%; background: #0891b2; }
+.b5 { left: 83.33%; width: 16.67%; background: #16a34a; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘五大任務進度甘特圖】</div>
+  <div class="gantt-box">
+    <div class="axis">
+      <div>工作坊階段任務與主要負責角色</div>
+      <div>0–10 分</div>
+      <div>10–20 分</div>
+      <div>20–30 分</div>
+      <div>30–40 分</div>
+      <div>40–50 分</div>
+      <div>50–60 分</div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務一：三幕式劇本撰寫與拆解</div><div class="r-sub">內容策略師主導（產出 6–8 格文字腳本）</div></div>
+      <div class="track"><div class="bar b1">10m｜劇本</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務二：Ingredients 資產鎖定</div><div class="r-sub">視覺總監主導（去重＋錨定字串＋參考圖）</div></div>
+      <div class="track"><div class="bar b2">10m｜鎖定</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務三：分鏡生成與 Inpainting 修復</div><div class="r-sub">影音與視覺主導（6–8 格一致圖＋局部修補）</div></div>
+      <div class="track"><div class="bar b3">15 min｜分鏡與局部修補</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務四：靜態轉動畫與影格橋接</div><div class="r-sub">影音製作主導（產出 3–4 段穩定動態片段）</div></div>
+      <div class="track"><div class="bar b4">15 min｜圖轉動畫與橋接</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務五：靜音看圖盲測與教師簽章</div><div class="r-sub">PM 主導（跨組交換檢驗＋實作單簽核）</div></div>
+      <div class="track"><div class="bar b5">10m｜盲測</div></div>
+    </div>
+  </div>
+</div>
+</body></html>
