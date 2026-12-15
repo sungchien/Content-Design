@@ -142,7 +142,7 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
   <div class="arrow-block"><div class="arrow-line"></div><div>輸出「Lyria 無版權原創配樂軌 ＋ TTS 情緒旁白軌 ＋ 三層混音專案」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-bot">
     <div class="box-h">【下游承接與跨週延伸（第 14～16 週剪輯合成與 Demo Day）】</div>
-    <div class="bot-p">將本週完成的音訊敘事專案與第 12 週動態片段導入 <b>第 14 週（Veo 3.1 高階擴充、Mockup 生活情境合成與 Scenebuilder 剪輯）</b>，<br>搭配第 10 週活動網頁與第 11 週社群圖卡，完成第 15–16 週全案打磨與 Demo Day 正式展演！</div>
+    <div class="bot-p">將本週完成的音訊敘事專案與第 12 週動態片段導入 <b>第 14 週（Veo 3.1 高階擴充、Scenebuilder 剪輯與安全區字幕壓合）</b>，<br>搭配第 10 週活動網頁與第 11 週社群圖卡，完成第 15–16 週全案線上資產打磨與 Demo Day 正式展演！</div>
   </div>
 </div>
 </body></html>"""

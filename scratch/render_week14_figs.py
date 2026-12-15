@@ -63,7 +63,7 @@ body {
 }
 """
 
-# 圖 14-1：專案上下游資產與 Google Flow（Veo 3.1 / Scenebuilder / Mockup）後製管線架構
+# 圖 14-1：專案上下游資產與線上影音剪輯後製管線架構
 HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CSS}
 .box {{ border-radius: 14px; padding: 18px 20px; background: #ffffff; }}
 .box-top {{ border: 2px solid #64748b; }}
@@ -96,20 +96,20 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 .bot-p {{ text-align: center; font-size: 14.5px; line-height: 1.65; color: #4c1d95; }}
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【第十四週：全案上下游資產整合與 Google Flow 剪輯後製管線架構】</div>
+  <div class="pill-title">【第十四週：全案上下游資產整合與線上影音剪輯後製管線架構】</div>
   <div class="box box-top">
     <div class="box-h">【上游多模態資產匯流（第 4 週 ～ 第 13 週累積成果）】</div>
     <div class="grid4">
-      <div class="mini"><div class="mini-t">第 4 &amp; 11 週：平面視覺</div><div class="mini-b">Imagen 3 主視覺海報<br>Pomelli 社群跨通路圖卡</div></div>
-      <div class="mini"><div class="mini-t">第 10 週：活動網頁</div><div class="mini-b">Gemini Canvas 活動專頁<br>實機截圖與 CTA 終點</div></div>
+      <div class="mini"><div class="mini-t">第 4 &amp; 11 週：視覺基因</div><div class="mini-b">Business DNA 色票字型<br>Pomelli 社群跨通路風格</div></div>
+      <div class="mini"><div class="mini-t">第 10 週：活動網頁</div><div class="mini-b">Gemini Canvas 活動專頁<br>線上導流與 CTA 終點</div></div>
       <div class="mini hl"><div class="mini-t">第 12 週：動態視覺基底</div><div class="mini-b">6–8 格一致性分鏡定稿<br>assets_motion/ 動態片段</div></div>
       <div class="mini hl"><div class="mini-t">第 13 週：聲音敘事骨架</div><div class="mini-b">Lyria 3 Pro 無版權配樂<br>TTS 旁白與 Ducking 混音</div></div>
     </div>
-    <div class="sub-note">▼ 影音動態、聲音軌與平面網頁資產全面匯流，啟動最終壓合與 OMO 實體落地 ▼</div>
+    <div class="sub-note">▼ 影音動態、聲音軌與線上導流終點全面匯流，啟動最終壓合與線上發布品管 ▼</div>
   </div>
-  <div class="arrow-block"><div class="arrow-line"></div><div>進入 Google Flow（Veo 3.1 ＋ Scenebuilder ＋ Mockup）與 Google Vids 終極壓合</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>進入 Google Flow（Veo 3.1 ＋ Scenebuilder）與 Google Vids 終極壓合</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-mid">
-    <div class="box-h">【第 14 週核心製作引擎：高階影音擴充、全片剪輯合成與實體情境 Mockup】</div>
+    <div class="box-h">【第 14 週核心製作引擎：高階影音擴充、全片音畫壓合與線上發布品管】</div>
     <div class="grid3-mid">
       <div class="track-card tc-veo">
         <div class="tc-t">1. Veo 3.1 高階電影鏡頭擴充</div>
@@ -117,33 +117,33 @@ HTML_FIG1 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
           <li><b>補齊空缺場次</b>：補強高難度運鏡與轉場</li>
           <li><b>Ingredients 續鎖</b>：維持角色服裝與色溫一致</li>
           <li><b>原生環境音軌</b>：強化物理動作真實感</li>
-          <li><b>精華裁切 Trim</b>：擷取 3–5 秒最穩片段</li>
+          <li><b>精華裁切 Trim</b>：擷取 2.5–4.5 秒最穩片段</li>
         </ul>
       </div>
       <div class="track-card tc-sb">
-        <div class="tc-t">2. Scenebuilder 剪輯與音畫壓合</div>
+        <div class="tc-t">2. Scenebuilder ＋ Vids 音畫壓合</div>
         <ul>
           <li><b>Extend 延長</b>：延續單一鏡頭動作與運鏡</li>
           <li><b>Jump To 銜接</b>：鎖定主角跨場次流暢轉場</li>
-          <li><b>三軌壓合</b>：動態畫面 ＋ 13 週配樂旁白</li>
-          <li><b>安全區字幕</b>：極簡字卡 ＋ 網頁 CTA 結尾</li>
+          <li><b>三軌對拍壓合</b>：動態畫面 ＋ 13 週配樂旁白</li>
+          <li><b>安全區極簡字幕</b>：≤12 字字幕 ＋ 網頁 CTA</li>
         </ul>
       </div>
       <div class="track-card tc-mock">
-        <div class="tc-t">3. OMO 實體生活情境 Mockup</div>
+        <div class="tc-t">3. 線上規格、封面與倫理品管</div>
         <ul>
-          <li><b>透視光影融合</b>：貼合真實載體反光與色溫</li>
-          <li><b>戶外燈箱載體</b>：公車亭 / 捷運站 / 校園海報牆</li>
-          <li><b>手持行動載體</b>：咖啡廳與宿舍手機網頁螢幕</li>
-          <li><b>倫理水印品管</b>：SynthID 揭露與真實性複查</li>
+          <li><b>1080p MP4 輸出</b>：9:16 社群 / 16:9 網頁嵌入</li>
+          <li><b>手機實機外放</b>：驗證音量平衡與無遮擋</li>
+          <li><b>封面影格定案</b>：對齊 Business DNA 主視覺</li>
+          <li><b>SynthID 複查</b>：AI 揭露、無幻覺與零侵權</li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「30–60 秒完整倡議宣傳片（1080p MP4）」＋「2–3 張高擬真實體情境 Mockup 組圖」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「30–60 秒完整線上倡議宣傳片（1080p MP4）」＋「線上封面影格與合規檢核」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
   <div class="box box-bot">
     <div class="box-h">【下游承接與期末展演（第 15 週進度總體檢 ➔ 第 16 週 Demo Day）】</div>
-    <div class="bot-p">本週完成全案最後一塊多媒體拼圖後，第 15 週不排新進度，專注於 <b>一對一品質診斷、跨平台資產封裝與展演彩排</b>，<br>於第 16 週 Demo Day 完整呈現「議題洞察 ➔ 活動網頁 ➔ 跨通路視覺 ➔ 倡議短片 ➔ 實體落地情境」之全方位整合行銷成果！</div>
+    <div class="bot-p">本週完成全案線上影音壓合後，第 15 週不排新進度，專注於 <b>一對一品質診斷、跨平台線上資產封裝與展演彩排</b>，<br>於第 16 週 Demo Day 完整呈現「議題洞察 ➔ 活動網頁 ➔ 跨通路社群圖卡 ➔ 線上倡議短片」之整合行銷成果！</div>
   </div>
 </div>
 </body></html>"""
@@ -233,79 +233,12 @@ HTML_FIG2 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 </div>
 </body></html>"""
 
-# 圖 14-3：OMO 實體生活情境 Mockup 合成四原則與三大 Demo Day 落地載體矩陣
+# 圖 14-3：第三階段 PBL 小組實作：60 分鐘四大任務進度甘特圖
 HTML_FIG3 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CSS}
-.grid3 {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 18px; }}
-.card {{ background: #ffffff; border-radius: 14px; padding: 16px 16px; display: flex; flex-direction: column; gap: 9px; }}
-.m1 {{ border: 2px solid #2563eb; }}
-.m2 {{ border: 2px solid #059669; }}
-.m3 {{ border: 2px solid #d97706; }}
-.ch {{ font-size: 15.5px; font-weight: 700; color: #fff; text-align: center; padding: 8px 10px; border-radius: 9px; }}
-.m1 .ch {{ background: #2563eb; }}
-.m2 .ch {{ background: #059669; }}
-.m3 .ch {{ background: #d97706; }}
-.src-tag {{ font-size: 12.2px; font-weight: 700; text-align: center; padding: 5px 8px; border-radius: 6px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }}
-.cb {{ font-size: 12.8px; line-height: 1.58; color: #334155; }}
-.cb b {{ color: #0f172a; }}
-.rules {{ background: #ffffff; border: 2px solid #475569; border-radius: 14px; padding: 15px 18px; }}
-.rh {{ font-size: 15.5px; font-weight: 700; color: #1e293b; text-align: center; margin-bottom: 12px; }}
-.r4 {{ display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }}
-.rb {{ background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; }}
-.rb-t {{ font-size: 13.5px; font-weight: 700; color: #1d4ed8; margin-bottom: 4px; }}
-.rb-b {{ font-size: 12.2px; line-height: 1.5; color: #475569; }}
-</style></head><body>
-<div class="canvas" id="card">
-  <div class="pill-title">【OMO 虛實整合：三大實體生活情境 Mockup 載體矩陣與擬真合成四原則】</div>
-  <div class="grid3">
-    <div class="card m1">
-      <div class="ch">載體 A：城市戶外廣告燈箱</div>
-      <div class="src-tag">匯入資產：第 4 週主視覺海報 / 第 11 週直式素材</div>
-      <div class="cb"><b>實體落地場景：</b>大學校門口公車候車亭背光燈箱、捷運地下街立柱看板、商圈騎樓發光看板。</div>
-      <div class="cb"><b>Demo Day 說服力：</b>證明小組視覺在遠距離閱讀下依然具備高對比標題辨識度，具備真實大型戶外投放（OOH）潛力。</div>
-    </div>
-    <div class="card m2">
-      <div class="ch">載體 B：手持行動裝置與生活桌面</div>
-      <div class="src-tag">匯入資產：第 10 週活動網頁截圖 / 第 11 週 IG 貼文</div>
-      <div class="cb"><b>實體落地場景：</b>咖啡廳原木桌面上被大學生單手握持的智慧型手機、宿舍書桌筆電螢幕、超商外帶杯旁的平板畫面。</div>
-      <div class="cb"><b>Demo Day 說服力：</b>具體還原第 9 週 Persona 的真實瀏覽情境，讓評審一眼看懂受眾如何「滑到貼文 ➔ 點進網頁 ➔ 完成 CTA」。</div>
-    </div>
-    <div class="card m3">
-      <div class="ch">載體 C：校園場域展板與實體周邊</div>
-      <div class="src-tag">匯入資產：第 11 週品牌 DNA 識別 / 活動 QR Code</div>
-      <div class="cb"><b>實體落地場景：</b>大學餐廳入口直立易拉展、帆布環保提袋、生鮮超市格外品專區木箱吊牌與桌牌立架。</div>
-      <div class="cb"><b>Demo Day 說服力：</b>打通「線下掃碼 ➔ 線上互動」的 OMO 最後一哩路，展現超越純螢幕作業的完整整合行銷企劃高度！</div>
-    </div>
-  </div>
-  <div class="rules">
-    <div class="rh">【高擬真 Mockup 合成四道物理品管原則（告別廉價「生硬貼圖感」）】</div>
-    <div class="r4">
-      <div class="rb">
-        <div class="rb-t">1. 透視幾何對齊</div>
-        <div class="rb-b">海報與手機螢幕四邊必須嚴格貼合載體消失點與曲面弧度，絕不出現扁平正面硬貼的浮空感。</div>
-      </div>
-      <div class="rb">
-        <div class="rb-t">2. 環境光影與反光</div>
-        <div class="rb-b">燈箱玻璃需帶細微街景反光與微弱背光暈，紙本海報與帆布袋需吃進環境陰影與材質紋理。</div>
-      </div>
-      <div class="rb">
-        <div class="rb-t">3. 色彩與色溫融合</div>
-        <div class="rb-b">保留第 11 週 Business DNA 主色辨識度，同時讓畫面自然受黃昏暖陽或室內檯燈色溫微幅染色。</div>
-      </div>
-      <div class="rb">
-        <div class="rb-t">4. 文字保真零亂碼</div>
-        <div class="rb-b">放大檢視合成後之繁體中文字體、數據與品牌標誌；若有變形扭曲，改以原圖覆貼或 Inpainting 修正。</div>
-      </div>
-    </div>
-  </div>
-</div>
-</body></html>"""
-
-# 圖 14-4：第三階段 PBL 小組實作：60 分鐘四大任務進度甘特圖
-HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CSS}
 .gantt-box {{ background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }}
-.axis {{ display: grid; grid-template-columns: 310px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }}
+.axis {{ display: grid; grid-template-columns: 315px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }}
 .axis div:not(:first-child) {{ text-align: center; border-left: 1px dashed #cbd5e1; }}
-.row {{ display: grid; grid-template-columns: 310px 1fr; align-items: center; margin-bottom: 16px; }}
+.row {{ display: grid; grid-template-columns: 315px 1fr; align-items: center; margin-bottom: 16px; }}
 .row:last-child {{ margin-bottom: 0; }}
 .r-lbl {{ padding-right: 14px; }}
 .r-t {{ font-size: 14.5px; font-weight: 700; color: #0f172a; }}
@@ -318,7 +251,7 @@ HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 .b4 {{ left: 83.33%; width: 16.67%; background: #7c3aed; }}
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘影音剪輯壓合與 Mockup 合成甘特圖】</div>
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘線上影音剪輯壓合與盲審甘特圖】</div>
   <div class="gantt-box">
     <div class="axis">
       <div>工作坊階段任務與主要負責角色</div>
@@ -332,16 +265,16 @@ HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
       <div class="track"><div class="bar b1">15 min｜補鏡與串接</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務二：全片音畫壓合、安全區字幕與匯出</div><div class="r-sub">影音＋內容協作（合入 13 週音軌＋CTA 結尾）</div></div>
-      <div class="track"><div class="bar b2">20 min｜壓合精剪與 1080p 匯出</div></div>
+      <div class="r-lbl"><div class="r-t">任務二：Google Vids 音畫壓合與安全區字幕</div><div class="r-sub">影音＋內容協作（合入 13 週音軌＋CTA 結尾）</div></div>
+      <div class="track"><div class="bar b2">20 min｜壓合精剪與字幕</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務三：OMO 實體生活情境 Mockup 合成</div><div class="r-sub">視覺總監主導（燈箱＋手機網頁＋校園展板 2–3 張）</div></div>
-      <div class="track"><div class="bar b3">15 min｜實體 Mockup</div></div>
+      <div class="r-lbl"><div class="r-t">任務三：線上規格匯出與 SynthID 倫理複查</div><div class="r-sub">視覺總監主導（1080p MP4＋封面影格＋AI 揭露）</div></div>
+      <div class="track"><div class="bar b3">15 min｜輸出與合規複查</div></div>
     </div>
     <div class="row">
-      <div class="r-lbl"><div class="r-t">任務四：全片盲審、SynthID 查核與簽章</div><div class="r-sub">PM 主導（手機外放互評＋實作單查核簽章）</div></div>
-      <div class="track"><div class="bar b4">10 min｜驗收簽核</div></div>
+      <div class="r-lbl"><div class="r-t">任務四：手機外放全片盲審與教師簽章</div><div class="r-sub">PM 主導（跨組手機外放互評＋實作單簽核）</div></div>
+      <div class="track"><div class="bar b4">10 min｜盲審簽核</div></div>
     </div>
   </div>
 </div>
@@ -350,8 +283,7 @@ HTML_FIG4 = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>{BASE_CS
 FIGS = [
     ("fig14_1", HTML_FIG1, 1200, 960),
     ("fig14_2", HTML_FIG2, 1200, 760),
-    ("fig14_3", HTML_FIG3, 1200, 760),
-    ("fig14_4", HTML_FIG4, 1200, 560),
+    ("fig14_3", HTML_FIG3, 1200, 560),
 ]
 
 def autocrop(png_path):

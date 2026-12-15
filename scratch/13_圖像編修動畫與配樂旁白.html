@@ -24,6 +24,16 @@ img {
   margin: 1em auto;
   page-break-inside: avoid;
 }
+.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.2em 0;
+  page-break-inside: avoid;
+}
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
 blockquote {
   border-left: 4px solid #dfe2e5;
   padding: 0.4em 1em;
@@ -162,6 +172,7 @@ blockquote {
     border-radius: 3px !important;
   }
 </style>
+
 </head>
 <body class="markdown-preview">
 <h1 id="第十三週創意內容製作google-vids-ai-配樂情緒旁白與數位人實戰">第十三週：創意內容製作——Google Vids AI 配樂、情緒旁白與數位人實戰</h1>
@@ -171,7 +182,7 @@ blockquote {
 <p>因此，本週（第 13 週）正式聚焦於 <strong>Google Vids</strong> 聲音敘事與多媒體創作引擎的實戰階段！我們將全面啟用 Google DeepMind 旗下的 <strong>Lyria 3 Pro</strong> 生成完全免版權疑慮的原創配樂，搭配 <strong>文字轉語音（Text-to-Speech，TTS）</strong> 調校出具備呼吸感與情緒溫度的中文旁白（並可視企劃需求選配 <strong>AI Avatars 數位人主播</strong> 口播），再透過專業的 <strong>黃金三層聲音結構</strong> 與 <strong>Audio Ducking（閃避混音）</strong> 技術，建構出「人聲旁白 ＋ 原創配樂 ＋ 環境音效」的聽覺骨架，為第 14 週的全片剪輯合成做好萬全準備。</p>
 <p>為了協助同學一眼看懂本週如何承接第 4 週至第 12 週的前期成果，圖 13-1 繪製了第十三週在 Google Vids 建構聲音敘事管線的完整上下游架構。</p>
 <p><img src="img/fig13_1.png" alt="第十三週：專案上下游資產與 Google Vids 聲音敘事管線架構" /></p>
-<p>從圖 13-1 可以觀察到，第十三週專注於在 Google Vids 裡建構「人聲旁白 ＋ 原創配樂 ＋ 動作音效」的聽覺骨架。當音訊軌道完成閉眼聽覺盲測與品管後，第 14 週即可專注於 Veo 3.1 高階場景擴充、Mockup 生活情境合成與全片剪輯。</p>
+<p>從圖 13-1 可以觀察到，第十三週專注於在 Google Vids 裡建構「人聲旁白 ＋ 原創配樂 ＋ 動作音效」的聽覺骨架。當音訊軌道完成閉眼聽覺盲測與品管後，第 14 週即可專注於 Veo 3.1 高階場景擴充、Scenebuilder 跨鏡銜接與全片音畫剪輯壓合。</p>
 <blockquote>
 <p><strong>「如果說視覺畫面決定了觀眾『會不會停下來看第一眼』，那麼音樂與人聲的溫度，就決定了觀眾『願不願意聽到最後一秒，並為你的倡議採取行動』。」</strong></p>
 </blockquote>
@@ -379,8 +390,8 @@ blockquote {
 <p>在下一週（第 14 週，12/16），我們的專題製作將迎來萬眾矚目的集大成時刻—— <strong>【創意內容製作：剪輯合成與後製】</strong> ！</p>
 <p>我們將全面統整第 10 週網頁、第 11 週品牌素材、第 12 週產出的動態鏡頭以及本週在 <strong>Google Vids</strong> 完成的配樂與旁白，完成最終戰役：</p>
 <ul>
-<li><strong>Veo 3.1 高階電影感擴充與 Scenebuilder 剪輯：</strong> 運用 Scenebuilder 的 <strong>Extend（延長）</strong> 與 <strong>Jump To（跨鏡銜接）</strong> 功能，將動態鏡頭、TTS 旁白、Lyria 配樂與極簡字幕精準壓合為一支完整流暢的 30–60 秒倡議宣傳短片。</li>
-<li><strong>生活情境實體 Mockup 合成：</strong> 把你們第 4 週的海報、第 10 週的活動網頁與第 11 週的社群視覺，真實合成至公車亭燈箱、咖啡廳桌面手機螢幕、校園海報牆等實體生活場景中，為第 16 週 Demo Day 打造極具震撼力的跨虛實整合視覺呈現！</li>
+<li><strong>Veo 3.1 高階電影感擴充與 Scenebuilder 剪輯：</strong> 運用 Scenebuilder 的 <strong>Extend（延長）</strong> 與 <strong>Jump To（跨鏡銜接）</strong> 功能補齊關鍵動態鏡頭，並於 Google Vids 壓合第 12 週片段、TTS 旁白與 Lyria 配樂。</li>
+<li><strong>安全區字幕、線上規格輸出與 SynthID 倫理複查：</strong> 依循 <code>9:16</code>／<code>16:9</code> 手機安全區規範壓上 12 字內極簡字幕與第 10 週網頁 CTA 定格，匯出 <code>1080p MP4</code> 並完成手機外放實測與發行前倫理合規總檢核！</li>
 </ul>
 <hr />
 <h2 id="實作工作紙sdgs-專題-google-vids-ai-配樂與情緒旁白實作單">實作工作紙：SDGs 專題 Google Vids AI 配樂與情緒旁白實作單</h2>

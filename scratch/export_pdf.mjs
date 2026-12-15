@@ -10,6 +10,8 @@ const CHROME_PATH = [
 
 const MPE_STYLES =
   "C:\\Users\\Leo\\.vscode\\extensions\\shd101wyy.markdown-preview-enhanced-0.8.42\\crossnote\\styles";
+const MPE_MERMAID =
+  "C:\\Users\\Leo\\.vscode\\extensions\\shd101wyy.markdown-preview-enhanced-0.8.42\\crossnote\\dependencies\\mermaid\\mermaid.min.js";
 
 function parseFrontmatter(mdText) {
   const m = mdText.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
@@ -49,11 +51,23 @@ function mdToHtml(mdPath) {
   const tmpMd = path.resolve("scratch", `${path.basename(absMd, ".md")}_body.md`);
   fs.writeFileSync(tmpMd, mdBody, "utf8");
 
-  const bodyHtml = execFileSync(
+  let bodyHtml = execFileSync(
     "pandoc",
     ["-f", "gfm", "-t", "html5", tmpMd],
     { encoding: "utf8", maxBuffer: 20 * 1024 * 1024 }
   );
+
+  // Convert pandoc mermaid code blocks into <div class="mermaid"> for mermaid.min.js
+  const hasMermaid = bodyHtml.includes('class="mermaid"');
+  if (hasMermaid) {
+    bodyHtml = bodyHtml.replace(
+      /<pre class="mermaid"><code>([\s\S]*?)<\/code><\/pre>/g,
+      (_, code) => `<div class="mermaid">${code}</div>`
+    );
+  }
+  const mermaidScriptTag = hasMermaid
+    ? `<script src="file:///${MPE_MERMAID.replace(/\\/g, "/")}"></script>`
+    : "";
 
   const githubCss = fs.readFileSync(
     path.join(MPE_STYLES, "preview_theme", "github-light.css"),
@@ -86,6 +100,16 @@ img {
   margin: 1em auto;
   page-break-inside: avoid;
 }
+.mermaid {
+  display: flex;
+  justify-content: center;
+  margin: 1.2em 0;
+  page-break-inside: avoid;
+}
+.mermaid svg {
+  max-width: 100% !important;
+  height: auto !important;
+}
 blockquote {
   border-left: 4px solid #dfe2e5;
   padding: 0.4em 1em;
@@ -95,6 +119,7 @@ blockquote {
 }
 </style>
 ${inlineStyle}
+${mermaidScriptTag}
 </head>
 <body class="markdown-preview">
 ${bodyHtml}
@@ -184,7 +209,13 @@ async function printHtmlToPdf(htmlPath, pdfPath, meta) {
     await call("Runtime.evaluate", {
       expression: `Promise.all([
         document.fonts.ready,
-        ...Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; }))
+        ...Array.from(document.images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = r; img.onerror = r; })),
+        (async () => {
+          if (window.mermaid && document.querySelectorAll('.mermaid').length > 0) {
+            window.mermaid.initialize({ startOnLoad: false, theme: 'default' });
+            await window.mermaid.run();
+          }
+        })()
       ])`,
       awaitPromise: true,
     });

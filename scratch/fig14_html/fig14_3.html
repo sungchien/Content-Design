@@ -44,66 +44,46 @@ body {
   border-top: 10px solid #334155;
 }
 
-.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-bottom: 18px; }
-.card { background: #ffffff; border-radius: 14px; padding: 16px 16px; display: flex; flex-direction: column; gap: 9px; }
-.m1 { border: 2px solid #2563eb; }
-.m2 { border: 2px solid #059669; }
-.m3 { border: 2px solid #d97706; }
-.ch { font-size: 15.5px; font-weight: 700; color: #fff; text-align: center; padding: 8px 10px; border-radius: 9px; }
-.m1 .ch { background: #2563eb; }
-.m2 .ch { background: #059669; }
-.m3 .ch { background: #d97706; }
-.src-tag { font-size: 12.2px; font-weight: 700; text-align: center; padding: 5px 8px; border-radius: 6px; background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
-.cb { font-size: 12.8px; line-height: 1.58; color: #334155; }
-.cb b { color: #0f172a; }
-.rules { background: #ffffff; border: 2px solid #475569; border-radius: 14px; padding: 15px 18px; }
-.rh { font-size: 15.5px; font-weight: 700; color: #1e293b; text-align: center; margin-bottom: 12px; }
-.r4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
-.rb { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 12px; }
-.rb-t { font-size: 13.5px; font-weight: 700; color: #1d4ed8; margin-bottom: 4px; }
-.rb-b { font-size: 12.2px; line-height: 1.5; color: #475569; }
+.gantt-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }
+.axis { display: grid; grid-template-columns: 315px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }
+.axis div:not(:first-child) { text-align: center; border-left: 1px dashed #cbd5e1; }
+.row { display: grid; grid-template-columns: 315px 1fr; align-items: center; margin-bottom: 16px; }
+.row:last-child { margin-bottom: 0; }
+.r-lbl { padding-right: 14px; }
+.r-t { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+.r-sub { font-size: 12.4px; color: #64748b; margin-top: 2px; }
+.track { position: relative; height: 40px; background: repeating-linear-gradient(to right, #f8fafc, #f8fafc calc(25% - 1px), #e2e8f0 calc(25% - 1px), #e2e8f0 25%); border-radius: 8px; border: 1px solid #e2e8f0; }
+.bar { position: absolute; top: 5px; height: 28px; border-radius: 6px; color: #ffffff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.b1 { left: 0%; width: 25%; background: #2563eb; }
+.b2 { left: 25%; width: 33.33%; background: #d97706; }
+.b3 { left: 58.33%; width: 25%; background: #059669; }
+.b4 { left: 83.33%; width: 16.67%; background: #7c3aed; }
 </style></head><body>
 <div class="canvas" id="card">
-  <div class="pill-title">【OMO 虛實整合：三大實體生活情境 Mockup 載體矩陣與擬真合成四原則】</div>
-  <div class="grid3">
-    <div class="card m1">
-      <div class="ch">載體 A：城市戶外廣告燈箱</div>
-      <div class="src-tag">匯入資產：第 4 週主視覺海報 / 第 11 週直式素材</div>
-      <div class="cb"><b>實體落地場景：</b>大學校門口公車候車亭背光燈箱、捷運地下街立柱看板、商圈騎樓發光看板。</div>
-      <div class="cb"><b>Demo Day 說服力：</b>證明小組視覺在遠距離閱讀下依然具備高對比標題辨識度，具備真實大型戶外投放（OOH）潛力。</div>
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘線上影音剪輯壓合與盲審甘特圖】</div>
+  <div class="gantt-box">
+    <div class="axis">
+      <div>工作坊階段任務與主要負責角色</div>
+      <div>0 – 15 分鐘</div>
+      <div>15 – 30 分鐘</div>
+      <div>30 – 45 分鐘</div>
+      <div>45 – 60 分鐘</div>
     </div>
-    <div class="card m2">
-      <div class="ch">載體 B：手持行動裝置與生活桌面</div>
-      <div class="src-tag">匯入資產：第 10 週活動網頁截圖 / 第 11 週 IG 貼文</div>
-      <div class="cb"><b>實體落地場景：</b>咖啡廳原木桌面上被大學生單手握持的智慧型手機、宿舍書桌筆電螢幕、超商外帶杯旁的平板畫面。</div>
-      <div class="cb"><b>Demo Day 說服力：</b>具體還原第 9 週 Persona 的真實瀏覽情境，讓評審一眼看懂受眾如何「滑到貼文 ➔ 點進網頁 ➔ 完成 CTA」。</div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務一：Veo 3.1 補鏡與 Scenebuilder 粗剪</div><div class="r-sub">影音製作主導（Extend／Jump To 串接 6–8 鏡）</div></div>
+      <div class="track"><div class="bar b1">15 min｜補鏡與串接</div></div>
     </div>
-    <div class="card m3">
-      <div class="ch">載體 C：校園場域展板與實體周邊</div>
-      <div class="src-tag">匯入資產：第 11 週品牌 DNA 識別 / 活動 QR Code</div>
-      <div class="cb"><b>實體落地場景：</b>大學餐廳入口直立易拉展、帆布環保提袋、生鮮超市格外品專區木箱吊牌與桌牌立架。</div>
-      <div class="cb"><b>Demo Day 說服力：</b>打通「線下掃碼 ➔ 線上互動」的 OMO 最後一哩路，展現超越純螢幕作業的完整整合行銷企劃高度！</div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務二：Google Vids 音畫壓合與安全區字幕</div><div class="r-sub">影音＋內容協作（合入 13 週音軌＋CTA 結尾）</div></div>
+      <div class="track"><div class="bar b2">20 min｜壓合精剪與字幕</div></div>
     </div>
-  </div>
-  <div class="rules">
-    <div class="rh">【高擬真 Mockup 合成四道物理品管原則（告別廉價「生硬貼圖感」）】</div>
-    <div class="r4">
-      <div class="rb">
-        <div class="rb-t">1. 透視幾何對齊</div>
-        <div class="rb-b">海報與手機螢幕四邊必須嚴格貼合載體消失點與曲面弧度，絕不出現扁平正面硬貼的浮空感。</div>
-      </div>
-      <div class="rb">
-        <div class="rb-t">2. 環境光影與反光</div>
-        <div class="rb-b">燈箱玻璃需帶細微街景反光與微弱背光暈，紙本海報與帆布袋需吃進環境陰影與材質紋理。</div>
-      </div>
-      <div class="rb">
-        <div class="rb-t">3. 色彩與色溫融合</div>
-        <div class="rb-b">保留第 11 週 Business DNA 主色辨識度，同時讓畫面自然受黃昏暖陽或室內檯燈色溫微幅染色。</div>
-      </div>
-      <div class="rb">
-        <div class="rb-t">4. 文字保真零亂碼</div>
-        <div class="rb-b">放大檢視合成後之繁體中文字體、數據與品牌標誌；若有變形扭曲，改以原圖覆貼或 Inpainting 修正。</div>
-      </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務三：線上規格匯出與 SynthID 倫理複查</div><div class="r-sub">視覺總監主導（1080p MP4＋封面影格＋AI 揭露）</div></div>
+      <div class="track"><div class="bar b3">15 min｜輸出與合規複查</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務四：手機外放全片盲審與教師簽章</div><div class="r-sub">PM 主導（跨組手機外放互評＋實作單簽核）</div></div>
+      <div class="track"><div class="bar b4">10 min｜盲審簽核</div></div>
     </div>
   </div>
 </div>

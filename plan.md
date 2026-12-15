@@ -18,7 +18,7 @@
 | | NotebookLM | 導入永續官方報告與論文，萃取質化與量化核心洞察（Insights） |
 | **視覺與品牌自動化** | Imagen 3 | 根據鏡頭、光影、材質等屬性生成專案核心主視覺海報 |
 | | Google Pomelli | 掃描活動網頁自動提煉 Business DNA，一鍵生成多通路規格素材 |
-| **影音與多模態創意** | Google Flow | Storyboard Studio（主體一致性分鏡）、圖像編修（Inpainting）、靜態圖轉動畫、Veo 3.1 影音生成、Mockup 場景合成 |
+| **影音與多模態創意** | Google Flow | Storyboard Studio（主體一致性分鏡）、圖像編修（Inpainting）、靜態圖轉動畫、Veo 3.1 影音生成、Scenebuilder 剪輯 |
 | | Google Vids | 結合企劃腳本、Lyria 3 Pro 無版權配樂生成、TTS 語音旁白、AI 數位人、雲端協作發表 |
 | **法規與倫理查核** | Google Search Grounding | 檢索最新著作權與合理使用判例 |
 | | SynthID / 反向搜尋 | AI 水印辨識、模型偏誤（Bias）與幻覺查核 |
@@ -42,7 +42,7 @@
 | **11** | 11/25 | 【品牌 DNA 提煉與跨通路視覺自動化】 | **Google Pomelli：** 掃描第 10 週網頁提煉 Business DNA，一鍵生成 IG/FB 跨通路廣告素材。 |
 | **12** | 12/2 | 【腳本與分鏡設計 (含圖像編修與靜態轉動畫)】 | **Google Flow (Storyboard Studio / Inpainting / 圖轉動畫)：** 輸入劇本生成**主體一致性**分鏡圖，實作局部修整與靜態圖轉動畫。 |
 | **13** | 12/9 | 【創意內容製作 (AI 配樂、文字轉語音與數位人)】 | **Google Vids (Lyria 3 Pro / TTS / AI Avatars)：** 生成無版權三幕式原創配樂，調校情緒旁白與 Audio Ducking 混音。 |
-| **14** | 12/16 | 【創意內容製作 (剪輯合成與後製)】 | **Google Flow (Veo 3.1 & Mockup)：** 產出宣傳影片，並將素材合成至實體生活情境。 |
+| **14** | 12/16 | 【創意內容製作 (剪輯合成與線上後製)】 | **Google Flow (Veo 3.1 / Scenebuilder) + Google Vids：** 補鏡擴充、音畫壓合、安全區字幕與線上 1080p 輸出。 |
 | **15** | 12/23 | 【期末專題進度檢查與作品打磨】 | **Google Workspace：** 不排新進度；一對一進度檢查、跨平台素材導出與排練。 |
 | **16** | 12/30 | 【作品整合發表與回饋討論】 | 專案正式 Demo，總體檢「概念 ➔ 網頁 ➔ 素材 ➔ 影音」成果。 |
 
