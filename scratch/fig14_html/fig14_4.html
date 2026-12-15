@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 22.5px;
+  font-weight: 700;
+  padding: 11px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.gantt-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 20px 22px; }
+.axis { display: grid; grid-template-columns: 310px repeat(4, 1fr); border-bottom: 2px solid #94a3b8; padding-bottom: 10px; margin-bottom: 14px; font-size: 13.5px; font-weight: 700; color: #475569; }
+.axis div:not(:first-child) { text-align: center; border-left: 1px dashed #cbd5e1; }
+.row { display: grid; grid-template-columns: 310px 1fr; align-items: center; margin-bottom: 16px; }
+.row:last-child { margin-bottom: 0; }
+.r-lbl { padding-right: 14px; }
+.r-t { font-size: 14.5px; font-weight: 700; color: #0f172a; }
+.r-sub { font-size: 12.4px; color: #64748b; margin-top: 2px; }
+.track { position: relative; height: 40px; background: repeating-linear-gradient(to right, #f8fafc, #f8fafc calc(25% - 1px), #e2e8f0 calc(25% - 1px), #e2e8f0 25%); border-radius: 8px; border: 1px solid #e2e8f0; }
+.bar { position: absolute; top: 5px; height: 28px; border-radius: 6px; color: #ffffff; font-size: 12.5px; font-weight: 700; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+.b1 { left: 0%; width: 25%; background: #2563eb; }
+.b2 { left: 25%; width: 33.33%; background: #d97706; }
+.b3 { left: 58.33%; width: 25%; background: #059669; }
+.b4 { left: 83.33%; width: 16.67%; background: #7c3aed; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘影音剪輯壓合與 Mockup 合成甘特圖】</div>
+  <div class="gantt-box">
+    <div class="axis">
+      <div>工作坊階段任務與主要負責角色</div>
+      <div>0 – 15 分鐘</div>
+      <div>15 – 30 分鐘</div>
+      <div>30 – 45 分鐘</div>
+      <div>45 – 60 分鐘</div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務一：Veo 3.1 補鏡與 Scenebuilder 粗剪</div><div class="r-sub">影音製作主導（Extend／Jump To 串接 6–8 鏡）</div></div>
+      <div class="track"><div class="bar b1">15 min｜補鏡與串接</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務二：全片音畫壓合、安全區字幕與匯出</div><div class="r-sub">影音＋內容協作（合入 13 週音軌＋CTA 結尾）</div></div>
+      <div class="track"><div class="bar b2">20 min｜壓合精剪與 1080p 匯出</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務三：OMO 實體生活情境 Mockup 合成</div><div class="r-sub">視覺總監主導（燈箱＋手機網頁＋校園展板 2–3 張）</div></div>
+      <div class="track"><div class="bar b3">15 min｜實體 Mockup</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務四：全片盲審、SynthID 查核與簽章</div><div class="r-sub">PM 主導（手機外放互評＋實作單查核簽章）</div></div>
+      <div class="track"><div class="bar b4">10 min｜驗收簽核</div></div>
+    </div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 22.5px;
+  font-weight: 700;
+  padding: 11px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.box { border-radius: 14px; padding: 18px 20px; background: #ffffff; }
+.box-top { border: 2px solid #64748b; }
+.box-mid { border: 2.5px solid #2563eb; background: #f8fbff; }
+.box-bot { border: 2.5px solid #7c3aed; background: #faf5ff; }
+.box-h { text-align: center; font-size: 17.5px; font-weight: 700; margin-bottom: 14px; }
+.box-top .box-h { color: #1e293b; }
+.box-mid .box-h { color: #1d4ed8; }
+.box-bot .box-h { color: #6d28d9; margin-bottom: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 12px 10px; background: #f8fafc; text-align: center; }
+.mini.hl { border-color: #0284c7; background: #f0f9ff; }
+.mini-t { font-size: 14.2px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.mini-b { font-size: 12.8px; line-height: 1.5; color: #475569; }
+.sub-note { text-align: center; font-size: 13.5px; color: #334155; margin-top: 12px; font-weight: 600; }
+.grid3-mid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.track-card { border-radius: 12px; padding: 14px 16px; background: #ffffff; }
+.tc-veo { border: 2px solid #2563eb; }
+.tc-sb { border: 2px solid #d97706; }
+.tc-mock { border: 2px solid #059669; }
+.tc-t { font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+.tc-veo .tc-t { color: #1d4ed8; }
+.tc-sb .tc-t { color: #b45309; }
+.tc-mock .tc-t { color: #047857; }
+.track-card ul { list-style: none; font-size: 13px; line-height: 1.65; color: #334155; }
+.track-card li::before { content: "• "; font-weight: bold; }
+.tc-veo li::before { color: #2563eb; }
+.tc-sb li::before { color: #d97706; }
+.tc-mock li::before { color: #059669; }
+.bot-p { text-align: center; font-size: 14.5px; line-height: 1.65; color: #4c1d95; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第十四週：全案上下游資產整合與 Google Flow 剪輯後製管線架構】</div>
+  <div class="box box-top">
+    <div class="box-h">【上游多模態資產匯流（第 4 週 ～ 第 13 週累積成果）】</div>
+    <div class="grid4">
+      <div class="mini"><div class="mini-t">第 4 &amp; 11 週：平面視覺</div><div class="mini-b">Imagen 3 主視覺海報<br>Pomelli 社群跨通路圖卡</div></div>
+      <div class="mini"><div class="mini-t">第 10 週：活動網頁</div><div class="mini-b">Gemini Canvas 活動專頁<br>實機截圖與 CTA 終點</div></div>
+      <div class="mini hl"><div class="mini-t">第 12 週：動態視覺基底</div><div class="mini-b">6–8 格一致性分鏡定稿<br>assets_motion/ 動態片段</div></div>
+      <div class="mini hl"><div class="mini-t">第 13 週：聲音敘事骨架</div><div class="mini-b">Lyria 3 Pro 無版權配樂<br>TTS 旁白與 Ducking 混音</div></div>
+    </div>
+    <div class="sub-note">▼ 影音動態、聲音軌與平面網頁資產全面匯流，啟動最終壓合與 OMO 實體落地 ▼</div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>進入 Google Flow（Veo 3.1 ＋ Scenebuilder ＋ Mockup）與 Google Vids 終極壓合</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-mid">
+    <div class="box-h">【第 14 週核心製作引擎：高階影音擴充、全片剪輯合成與實體情境 Mockup】</div>
+    <div class="grid3-mid">
+      <div class="track-card tc-veo">
+        <div class="tc-t">1. Veo 3.1 高階電影鏡頭擴充</div>
+        <ul>
+          <li><b>補齊空缺場次</b>：補強高難度運鏡與轉場</li>
+          <li><b>Ingredients 續鎖</b>：維持角色服裝與色溫一致</li>
+          <li><b>原生環境音軌</b>：強化物理動作真實感</li>
+          <li><b>精華裁切 Trim</b>：擷取 3–5 秒最穩片段</li>
+        </ul>
+      </div>
+      <div class="track-card tc-sb">
+        <div class="tc-t">2. Scenebuilder 剪輯與音畫壓合</div>
+        <ul>
+          <li><b>Extend 延長</b>：延續單一鏡頭動作與運鏡</li>
+          <li><b>Jump To 銜接</b>：鎖定主角跨場次流暢轉場</li>
+          <li><b>三軌壓合</b>：動態畫面 ＋ 13 週配樂旁白</li>
+          <li><b>安全區字幕</b>：極簡字卡 ＋ 網頁 CTA 結尾</li>
+        </ul>
+      </div>
+      <div class="track-card tc-mock">
+        <div class="tc-t">3. OMO 實體生活情境 Mockup</div>
+        <ul>
+          <li><b>透視光影融合</b>：貼合真實載體反光與色溫</li>
+          <li><b>戶外燈箱載體</b>：公車亭 / 捷運站 / 校園海報牆</li>
+          <li><b>手持行動載體</b>：咖啡廳與宿舍手機網頁螢幕</li>
+          <li><b>倫理水印品管</b>：SynthID 揭露與真實性複查</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>輸出「30–60 秒完整倡議宣傳片（1080p MP4）」＋「2–3 張高擬真實體情境 Mockup 組圖」</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-bot">
+    <div class="box-h">【下游承接與期末展演（第 15 週進度總體檢 ➔ 第 16 週 Demo Day）】</div>
+    <div class="bot-p">本週完成全案最後一塊多媒體拼圖後，第 15 週不排新進度，專注於 <b>一對一品質診斷、跨平台資產封裝與展演彩排</b>，<br>於第 16 週 Demo Day 完整呈現「議題洞察 ➔ 活動網頁 ➔ 跨通路視覺 ➔ 倡議短片 ➔ 實體落地情境」之全方位整合行銷成果！</div>
+  </div>
+</div>
+</body></html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 22.5px;
+  font-weight: 700;
+  padding: 11px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.split { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; align-items: stretch; }
+.panel { background: #ffffff; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.ph { font-size: 16px; font-weight: 700; color: #0f172a; margin-bottom: 12px; padding-left: 10px; border-left: 5px solid #2563eb; }
+.ph.green { border-left-color: #059669; }
+.op-card { border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; }
+.op-ext { background: #eff6ff; border: 1.5px solid #93c5fd; }
+.op-jmp { background: #fff7ed; border: 1.5px solid #fdba74; }
+.op-t { font-size: 14.5px; font-weight: 700; margin-bottom: 5px; }
+.op-ext .op-t { color: #1d4ed8; }
+.op-jmp .op-t { color: #c2410c; }
+.op-b { font-size: 12.8px; line-height: 1.55; color: #334155; }
+.strip { display: grid; grid-template-columns: 1fr 24px 1fr 24px 1fr; align-items: center; gap: 4px; margin-top: 8px; }
+.clip { border-radius: 8px; padding: 8px 6px; text-align: center; font-size: 12px; font-weight: 700; color: #ffffff; }
+.c-a { background: #2563eb; }
+.c-b { background: #0284c7; }
+.c-c { background: #d97706; }
+.arr { text-align: center; font-size: 16px; font-weight: 900; color: #475569; }
+.cut-rules { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 10px; padding: 11px 14px; font-size: 12.8px; line-height: 1.6; color: #334155; margin-top: 4px; }
+.phone-wrap { display: flex; gap: 14px; align-items: center; justify-content: center; flex: 1; }
+.phone { width: 178px; height: 316px; border: 5px solid #1e293b; border-radius: 24px; background: #e2e8f0; position: relative; overflow: hidden; flex-shrink: 0; }
+.z-top { position: absolute; top: 0; left: 0; right: 0; height: 14%; background: rgba(239,68,68,0.22); border-bottom: 1.5px dashed #dc2626; display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 700; color: #991b1b; }
+.z-right { position: absolute; top: 44%; right: 0; width: 22%; height: 34%; background: rgba(239,68,68,0.22); border-left: 1.5px dashed #dc2626; border-top: 1.5px dashed #dc2626; border-bottom: 1.5px dashed #dc2626; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10px; font-weight: 700; color: #991b1b; padding: 2px; }
+.z-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 22%; background: rgba(239,68,68,0.22); border-top: 1.5px dashed #dc2626; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 10.5px; font-weight: 700; color: #991b1b; padding: 0 6px; }
+.z-safe { position: absolute; top: 16%; left: 7%; width: 68%; height: 42%; background: rgba(16,185,129,0.18); border: 2px solid #059669; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-size: 11.5px; font-weight: 700; color: #065f46; padding: 4px; }
+.z-sub { position: absolute; top: 61%; left: 7%; width: 68%; height: 14%; background: #1e293b; color: #fde68a; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; }
+.legend { font-size: 12.5px; line-height: 1.65; color: #334155; }
+.leg-item { margin-bottom: 8px; }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: middle; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【Google Flow Scenebuilder 剪輯銜接邏輯與 9:16 手機安全區字幕規範】</div>
+  <div class="split">
+    <div class="panel">
+      <div>
+        <div class="ph">Scenebuilder 雙核心跨鏡工具：Extend vs. Jump To</div>
+        <div class="op-card op-ext">
+          <div class="op-t">1. Extend（鏡頭延長）—— 單一空間的連續動作延展</div>
+          <div class="op-b">以當前片段的<b>最後一格影格（Last Frame）</b>為起點，無縫延伸 4–8 秒物理動作與光影。適合拉長「熱湯冒煙微笑」或「切菜備料」的呼吸節奏。</div>
+          <div class="strip">
+            <div class="clip c-a">格 5 動態（4s）<br>鍋內熱湯滾沸</div>
+            <div class="arr">➜</div>
+            <div class="clip c-b">Extend（+4s）<br>鏡頭緩推至微笑</div>
+            <div class="arr">➜</div>
+            <div class="clip c-a">無縫單鏡（8s）<br>零跳切自然延展</div>
+          </div>
+        </div>
+        <div class="op-card op-jmp">
+          <div class="op-t">2. Jump To（跨鏡銜接）—— 鎖定主角跨越場次與時間</div>
+          <div class="op-b">保留當前角色外觀與色彩 DNA，直接讓主角<b>切換至全新場景、景別或時間點</b>。適合從「第二幕超商嘆氣」流暢跳接至「第三幕宿舍暖光自煮」。</div>
+          <div class="strip">
+            <div class="clip c-a">第 2 幕結尾<br>流理台前皺眉</div>
+            <div class="arr">⚡</div>
+            <div class="clip c-c">Jump To 轉場<br>同主角跨幕變換</div>
+            <div class="arr">➜</div>
+            <div class="clip c-c">第 3 幕開場<br>暖光微笑端麵</div>
+          </div>
+        </div>
+      </div>
+      <div class="cut-rules">
+        <b>短影音快剪節奏三守則：</b>① 單一鏡頭以 <b>2.5–4.5 秒</b> 切換最佳，善用 <b>動作剪接（Cut on Action）</b> 消除停滯感；② 讓剪輯點貼齊 <b>Lyria 音樂重拍</b> 與 <b>TTS 停頓氣口</b>；③ 禁止濫用炫目旋轉特效，85% 以上採用乾淨直切（Hard Cut）或 0.5 秒交叉淡化。
+      </div>
+    </div>
+    <div class="panel">
+      <div class="ph green">9:16 社群短影音安全區（Safe Zone）</div>
+      <div class="phone-wrap">
+        <div class="phone">
+          <div class="z-top">頂部禁區（狀態列 / 返回鍵）</div>
+          <div class="z-safe">核心視覺安全區<br>主角臉部 / 關鍵動作<br>（中央偏上 55%）</div>
+          <div class="z-sub">極簡字幕區（≤12字）</div>
+          <div class="z-right">右側互動<br>按讚/留言<br>分享按鈕</div>
+          <div class="z-bot">底部禁區 22%<br>（帳號名稱 / 貼文文案 / 進度條）</div>
+        </div>
+        <div class="legend">
+          <div class="leg-item"><span class="dot" style="background:#059669;"></span><b>綠框主視覺區：</b>主角五官、食材與數據字卡務必落在此區，確保 100% 無遮擋。</div>
+          <div class="leg-item"><span class="dot" style="background:#1e293b;"></span><b>黃金字幕帶：</b>置於畫面下緣往上約 <b>25%–32%</b> 高度，每行不超過 12 字，加上半透明深色底框或細描邊提升對比。</div>
+          <div class="leg-item"><span class="dot" style="background:#dc2626;"></span><b>紅框介面禁區：</b>Reels / Shorts 原生 UI 覆蓋區，嚴禁擺放字幕、QR Code 或網頁網址！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
