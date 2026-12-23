@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<base href="file:///C:/Users/Leo/Documents/GitHub/Content-Design/">
+<style>
+
+html, body {
+  background: #ffffff !important;
+  color: #24292e;
+  margin: 0;
+  padding: 0;
+}
+.markdown-preview {
+  padding: 0 !important;
+  margin: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+}
+img {
+  max-width: 100% !important;
+  height: auto !important;
+  display: block;
+  margin: 1em auto;
+  page-break-inside: avoid;
+}
+blockquote {
+  border-left: 4px solid #dfe2e5;
+  padding: 0.4em 1em;
+  color: #24292e;
+  margin: 1em 0;
+  background: #fafbfc;
+  page-break-inside: avoid;
+}
+h3, h4 {
+  page-break-after: avoid;
+}
+li.task-list-item {
+  list-style-type: none;
+  margin-left: -1.2em;
+}
+li.task-list-item input[type="checkbox"] {
+  margin-right: 0.45em;
+  transform: scale(1.1);
+  vertical-align: middle;
+}
+</style>
+<style>
+  /* 全域字型、字級與行距 */
+  body {
+    font-size: 16pt !important;
+    line-height: 1.7 !important;
+    font-family: "Microsoft JhengHei", "PingFang TC", "Helvetica Neue", sans-serif;
+  }
+
+  /* 階層標題微調 */
+  h1 { font-size: 28pt !important; margin-bottom: 0.5em !important; }
+  h2 { font-size: 22pt !important; page-break-before: always; }
+  h3 { font-size: 18pt !important; }
+  h4 { font-size: 15pt !important; }
+
+  /* 表格文字與排版優化 (防 PDF 溢出) */
+  table {
+    width: 100% !important;
+    max-width: 100% !important;
+    table-layout: fixed !important;
+    border-collapse: collapse !important;
+    box-sizing: border-box !important;
+    margin: 1.2em 0 !important;
+    page-break-inside: auto !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr {
+    page-break-inside: avoid !important;
+  }
+
+  th, td {
+    font-size: 11pt !important;
+    line-height: 1.45 !important;
+    padding: 6px 8px !important;
+    border: 1px solid #d0d7de !important;
+    vertical-align: top !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    white-space: normal !important;
+  }
+
+  th {
+    background-color: #f6f8fa !important;
+    font-weight: bold !important;
+    text-align: left !important;
+  }
+
+  /* 智慧欄寬配比 */
+  /* 2 欄表格 (例如：實作單) */
+  table tr > th:first-child:nth-last-child(2),
+  table tr > td:first-child:nth-last-child(2) {
+    width: 28% !important;
+  }
+  table tr > th:nth-child(2):nth-last-child(1),
+  table tr > td:nth-child(2):nth-last-child(1) {
+    width: 72% !important;
+  }
+
+  /* 3 欄表格 */
+  table tr > th:first-child:nth-last-child(3),
+  table tr > td:first-child:nth-last-child(3) {
+    width: 22% !important;
+  }
+  table tr > th:nth-child(2):nth-last-child(2),
+  table tr > td:nth-child(2):nth-last-child(2) {
+    width: 28% !important;
+  }
+  table tr > th:nth-child(3):nth-last-child(1),
+  table tr > td:nth-child(3):nth-last-child(1) {
+    width: 50% !important;
+  }
+
+  /* 4 欄表格 */
+  table tr > th:first-child:nth-last-child(4),
+  table tr > td:first-child:nth-last-child(4) {
+    width: 18% !important;
+  }
+  table tr > th:nth-child(2):nth-last-child(3),
+  table tr > td:nth-child(2):nth-last-child(3) {
+    width: 26% !important;
+  }
+  table tr > th:nth-child(3):nth-last-child(2),
+  table tr > td:nth-child(3):nth-last-child(2) {
+    width: 28% !important;
+  }
+  table tr > th:nth-child(4):nth-last-child(1),
+  table tr > td:nth-child(4):nth-last-child(1) {
+    width: 28% !important;
+  }
+
+  /* 程式碼與提示詞區塊 (防 PDF 溢出) */
+  pre {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    font-family: Consolas, "Courier New", monospace !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 1em 0 !important;
+    padding: 10px 14px !important;
+    background-color: #f6f8fa !important;
+    border: 1px solid #d0d7de !important;
+    border-radius: 6px !important;
+    page-break-inside: avoid !important;
+  }
+
+  pre code {
+    font-size: 11pt !important;
+    line-height: 1.5 !important;
+    font-family: Consolas, "Courier New", monospace !important;
+    white-space: pre-wrap !important;
+    word-wrap: break-word !important;
+    overflow-wrap: anywhere !important;
+  }
+
+  code:not(pre code) {
+    font-size: 0.9em !important;
+    font-family: Consolas, "Courier New", monospace !important;
+    background-color: rgba(175, 184, 193, 0.2) !important;
+    padding: 0.2em 0.4em !important;
+    border-radius: 3px !important;
+  }
+</style>
+</head>
+<body class="markdown-preview">
+<h1>第十五週：期末專題進度檢查與作品打磨（Google Workspace 總體檢與 Demo Day 彩排）</h1>
+<h2>課程導讀</h2>
+<p>歷經前十四週緊湊而充實的專案長征，各小組已經運用完整的 Google AI 工具生態系，將第一週停留在草稿紙上的永續構想，一步步鍛造為具備數據支撐與商業質感的數位行銷專案。回顧這段累積歷程，你們手中如今握有四大核心支柱：從第 5 週 NotebookLM 權威文獻洞察與第 9 週社群情緒極性分析出發的數位行銷企劃書；第 10 週透過 Gemini Canvas 開發的互動式 SDGs 活動網頁原型；第 4 週主視覺與第 11 週經由 Google Pomelli 自動化的品牌基因（Business DNA）跨通路社群圖卡；以及第 12 至 14 週結合 Google Flow（Veo 3.1 與 Scenebuilder）和 Google Vids（Lyria 3 Pro 與 TTS）淬鍊而成的 <code>1080p MP4</code> 倡議宣傳短片。</p>
+<p>然而，在真實的數位行銷代理商與企業提案現場，單一零件「各自及格」並不足以贏得客戶或評審的青睞。專案最常在最後一哩路功虧一簣的原因，往往不是缺乏創意，而是 <strong>跨平台整合的隱性斷裂（Cross-Channel Fragmentation）</strong> 與 <strong>展演控場失誤</strong> ——例如網頁上的數據與影片字幕出現出入、社群圖卡的色系與活動專頁格格不入、或是上台正式簡報時才發現雲端連結沒有開權限、影片無法播放聲音。因此，本週（第 15 週）刻意 <strong>不排授任何新 AI 工具與新進度</strong> ，將全時段專注於 <strong>【期末專題進度檢查與作品打磨】</strong> ，以 <strong>Google Workspace</strong>（Google Drive、Google Slides、Google Docs）作為協作交付中樞，帶領全班把「90 分的階段性產出」拋光為「100 分的期末定稿」。</p>
+<p>為了讓各組從全局掌握本週如何將前十四週的分散資產收斂為可受公評的 Demo Day 交付包，圖 15-1 完整描繪了第十五週的全案四維度資產總盤點與 Google Workspace 協作交付架構。</p>
+<p><img src="img/fig15_1.png" alt="第十五週：全案四維度資產總盤點與 Google Workspace 協作交付架構" /></p>
+<p>觀察圖 15-1 可以發現，本週扮演著整學期「品質保證（Quality Assurance，QA）」與「上台前總彩排」的雙重守門員角色。上游四大數位資產支柱將全面匯入本週的三道終極品管關卡：首先執行跨平台一致性總體檢，確保語意、視覺 DNA、導流閉環與法規倫理零漏洞；接著依標準目錄規範完成 Google Workspace 雲端封存與離線備援；最後透過教師一對一深度診斷與 5 分鐘計時彩排，正式鎖定最終封存版本（Freeze v1.0），從容迎接第 16 週 Demo Day 公開發表。</p>
+<blockquote>
+<p><strong>「平庸的團隊在截止前一晚還在趕工產出新素材；頂尖的團隊把最後一週留給『刪減雜訊、對齊細節與反覆彩排』。」</strong></p>
+</blockquote>
+<p>本週 110 分鐘課堂依然遵循本課程標準的三段式結構，高效串聯品管標準、提案演練與一對一門診：</p>
+<ul>
+<li><strong>第一階段（25 分鐘）：</strong> 核心理論講授——建立 <strong>跨平台品牌一致性（Cross-Channel Brand Consistency）</strong> 四大檢核維度，並解析 Google Workspace 標準化專案封存、權限控管與離線備援規範。</li>
+<li><strong>第二階段（25 分鐘）：</strong> 提案策略與工具示範——以《格外美好》為標竿，拆解 Demo Day 五分鐘黃金提案節奏與 Live Demo 莫非定律防線，並示範如何運用 <strong>Gemini</strong> 擔任模擬評審進行講稿收斂與 Q&amp;A 壓力測試。</li>
+<li><strong>第三階段（60 分鐘）：</strong> PBL 小組實作與一對一門診——各組同步推進資產封存、Google Slides 簡報定稿、接受教師逐組一對一深度診斷並展開雙軌修補，最後完成跨組 5 分鐘模擬計時彩排與教師簽章核可。</li>
+</ul>
+<hr />
+<h2>第一節：全案資產一致性總體檢與 Google Workspace 協作交付規範</h2>
+<h3>1.1 從「單點達標」到「品牌閉環」：跨平台一致性四大維度</h3>
+<p>過去十餘週的課堂實作中，各小組往往是由不同角色分工推進單一週次的交付物：內容策略師專注於企劃書與網頁文案，視覺總監埋首於 Imagen 3 主視覺與 Pomelli 社群圖卡，而多模態影音製作則全力攻克 Google Flow 分鏡與 Vids 後製。這種分工模式雖然能最大化單週產能，卻極容易在專案後期浮現「拼裝車效應」——當評審把你們的活動網頁、IG 圖卡與 1080p 宣傳短片並列檢視時，若彼此的用字遣詞、核心數據或色調風格出現微幅落差，整個專案的專業可信度便會大打折扣。</p>
+<p>在整合行銷傳播（Integrated Marketing Communications，IMC）的實務標準中，真正成熟的數位行銷專案必須達成 <strong>「一個聲音、一套視覺、一條動線（One Voice, One Look, One Journey）」</strong> 的品牌閉環。為了協助同學系統性地揪出隱藏在跨週素材之間的細微裂縫，下表從四個核心一致性維度，對照「學生專題常見斷裂失分點」與「業界級整合交付標準」。</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">檢核維度</th>
+<th style="text-align:left">學生專題常見斷裂失分點（Fragmented Assets）</th>
+<th style="text-align:left">業界級整合交付標準（Unified Brand Loop）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 語意與數據一致性</strong></td>
+<td style="text-align:left">企劃書寫「浪費 30%」，網頁標題寫「40%」，影片字幕又忘記更新成最新確定的專案名稱</td>
+<td style="text-align:left">全案所有載體（企劃書、網頁、圖卡、影片字幕、簡報）之 <strong>專案名稱、Slogan 與第 5 週核心數據 100% 統一</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 視覺 DNA 與角色一致性</strong></td>
+<td style="text-align:left">活動網頁用亮藍科技風、Pomelli 圖卡走文青大地色、影片主角又在最後一幕意外換了衣服</td>
+<td style="text-align:left">全案嚴守第 11 週提煉之 <strong>Business DNA 主色票與字體階層</strong> ；動態主角外型與色調自始至終連貫</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 導流閉環與 CTA 連貫性</strong></td>
+<td style="text-align:left">短片片尾呼籲「領取 300 元宿舍食譜」，但點進第 10 週網頁首頁卻找不到對應按鈕或區塊</td>
+<td style="text-align:left">建立無縫 <strong>線上轉換路徑</strong> ：IG 圖卡與短片片尾 CTA 文案，與活動網頁首屏主按鈕文字完全呼應</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. 法規倫理與 AI 揭露</strong></td>
+<td style="text-align:left">只有企劃書附錄提到 AI 工具，但公開播映的短片與網頁頁尾缺乏揭露，或誤用未授權字型配樂</td>
+<td style="text-align:left">全案保留 <strong>SynthID 數位浮水印</strong> ，於短片片尾、網頁頁尾與簡報皆誠實標註 AI 協作揭露且零版權爭議</td>
+</tr>
+</tbody>
+</table>
+<p>透過上表的四維度檢核可以清楚看見，第 15 週的「作品打磨」絕非漫無目的地把舊檔案全部重做，而是精準鎖定這四個最容易讓評審一眼看穿的接縫處進行「對齊校正」。以貫穿本學期的標竿專案《格外美好》為例，若組員在總體檢時發現第 10 週活動網頁首屏寫著「立即下載減塑手冊（早期草稿遺留文字）」，而第 14 週短片片尾 CTA 已定稿為「領取 300 元宿舍搶救食譜」，此時只需花 3 分鐘修改網頁 HTML 按鈕文字並重新儲存，就能立刻消除嚴重的跨平台敘事斷裂，大幅拉升評審對全案完成度的評價。</p>
+<hr />
+<h3>1.2 Google Workspace 標準化專案封存與線上交件架構</h3>
+<p>完成跨平台內容對齊後，下一個經常決定專案成敗的實務細節，是 <strong>數位資產的檔案管理與交件規範（Digital Asset Management &amp; Handover）</strong> 。在大學專題與業界提案中，評審或客戶打開小組雲端資料夾時，最常看到的災難畫面莫過於：資料夾裡堆滿了 <code>final.mp4</code>、<code>final_v2.mp4</code>、<code>真的最終版_修改.mp4</code>、<code>未命名簡報</code> 等混亂檔名，甚至點開連結後跳出「您需要存取權」的紅色權限阻擋畫面。這不僅會讓評審無法順利複檢你們辛苦製作的成果，更會直接傳達出團隊缺乏專案管理紀律的負面印象。</p>
+<p>為了確保所有小組在進入第 16 週 Demo Day 前具備專業交付水準，本課程統一採用 <strong>Google Workspace（Google Drive 雲端硬碟）</strong> 作為全案總交付中樞，請各組專案經理（PM）依照下列「五資料夾標準封存架構」整理雲端交付包：</p>
+<pre><code class="language-text">【第 XX 組_專案名稱_SDGs 數位內容設計期末總交付包】
+├── 01_企劃與洞察報告/
+│   ├── W5_NotebookLM_文獻數據摘要.pdf
+│   ├── W9_社群情緒極性分析與數位行銷企劃書.pdf
+│   └── W6-7_智財合規與倫理偏誤查核紀錄.pdf
+├── 02_活動網頁原型/
+│   ├── index.html（含完整 CSS/JS 與離線可用圖片素材）
+│   ├── 網頁線上部署連結_URL.txt（若已部署於 GitHub Pages / Netlify 等）
+│   └── 網頁互動操作備援錄影_30s.mp4（Live Demo 防斷網備案）
+├── 03_品牌DNA與跨通路視覺/
+│   ├── W4_Imagen3_核心主視覺海報.png
+│   ├── W11_Pomelli_Business_DNA_風格規範.pdf
+│   └── W11_IG_FB_跨通路廣告圖卡/（依通路命名：IG_Post_01.png 等）
+├── 04_多模態影音成品/
+│   ├── W14_專案名稱_倡議宣傳片_1080p_Final.mp4（主交付成片）
+│   ├── W14_社群封面影格_Cover.png
+│   └── W12-13_分鏡定稿與聲音敘事紀錄.pdf
+└── 05_Demo_Day_簡報與導覽/
+    ├── 第XX組_DemoDay_五分鐘提案簡報（Google Slides 捷徑與 PDF 備份）
+    └── 00_專案資產總導覽_README（Google Docs，彙整全案連結與分工）
+
+</code></pre>
+<p>請特別留意上方封存架構中的三個關鍵實務細節：第一， <strong>所有檔名嚴禁出現 <code>final2</code>、<code>最新版</code> 或空白亂碼</strong> ，一律以「週次／模組＋清晰內容＋版本（如 <code>Final</code>）」命名，讓任何第一次打開資料夾的評審能在 5 秒內精準找到目標檔案；第二， <strong>雲端共用權限必須統一設為「知道連結的任何人 ➔ 檢視者（Viewer）」</strong> ，並由組員開啟瀏覽器「無痕視窗（Incognito Mode）」實測點擊所有連結，徹底消滅權限阻擋（403 Error）；第三， <code>02_活動網頁原型/</code> 內除了保留線上連結外，務必同時收錄可於本機離線雙擊開啟的完整網頁檔案與 30 秒操作錄影，為下週的現場展演建立堅實防線。</p>
+<hr />
+<h3>1.3 課堂探索小活動：3 分鐘「陌生人 30 秒點擊壓力測試」</h3>
+<p>在進入第二節的 Demo Day 提案設計之前，請各小組立即與鄰組交換你們目前的雲端資料夾連結，進行一場 3 分鐘的「陌生人 30 秒點擊壓力測試」：</p>
+<ol>
+<li><strong>無痕權限實測（1 分鐘）：</strong> 請鄰組同學在 <strong>未登入你們小組帳號的無痕瀏覽器</strong> 中點開資料夾連結，測試是否能順利開啟「活動網頁」、「IG 圖卡」與「1080p 宣傳片」。只要任何一個檔案跳出「要求存取權」或無法預覽，立刻紅筆標記。</li>
+<li><strong>30 秒品牌閉環快掃（2 分鐘）：</strong> 請鄰組同學快速掃視你們的網頁主標題、社群圖卡主標與短片片尾 CTA，並在 30 秒後回答：「這組的專案名稱是什麼？核心數據是多少？最後想叫我做什麼行動？」如果對方回答支支吾吾或前後矛盾，代表跨平台一致性仍有收斂空間。</li>
+</ol>
+<hr />
+<h3>1.4 老師的提醒</h3>
+<blockquote>
+<p><strong>老師的提醒：</strong></p>
+<ul>
+<li><strong>第 15 週的黃金原則是「修補與收斂（Polish &amp; Freeze）」，絕對禁止在此刻推翻重來！</strong> 每年到了期末前一週，總會有求好心切的小組突然想把網頁換成全新主題色，或想把第 14 週好不容易壓合好的影片整支重拍。請務必冷靜評估時間成本： <strong>在 7 天內把現有作品的錯字、字幕安全區、音量平衡與網頁斷鏈全部修乾淨，遠比冒險重做一個半成品明智十倍！</strong></li>
+<li><strong>務必做「雙重無痕測試」：</strong> 很多同學在自己電腦上測試 Google Slides 裡的嵌入影片或 Drive 檔案都播得很順，是因為電腦早就登入了自己的 Google 帳號。只要換到教室講台公用電腦，沒開公開檢視權限的影片就會瞬間變黑畫面——這是最冤枉也最容易避免的失分陷阱！</li>
+</ul>
+</blockquote>
+<hr />
+<h2>第二節：Demo Day 五分鐘高張力提案設計、Live Demo 控場與備援實戰</h2>
+<h3>2.1 五分鐘黃金提案架構：以《格外美好》拆解敘事節奏與角色接力</h3>
+<p>當全案四大數位資產都已對齊並封存妥當，接下來決定第 16 週 Demo Day 現場感染力的核心關鍵，便是 <strong>如何在短短 5 分鐘（300 秒）內，讓評審與全班同學完整看見你們 16 週的策略深度、美學質感與工具整合實力</strong> 。許多小組在期末報告時最常犯的錯誤，是把簡報做成「16 週流水帳日記」——花 2 分鐘唸完冗長的 SDG 背景介紹，再花 2 分鐘詳細解釋第 3 週怎麼寫 Prompt，結果倒數鈴響時，最精彩的活動網頁 Live Demo 與 1080p 宣傳短片卻來不及播完就被迫倉促下台。</p>
+<p>專業的數位行銷提案（Pitch）講求的是 <strong>「倒金字塔張力與視聽高潮配置」</strong> ：開頭 45 秒直接拋出令人揪心的微觀痛點與權威數據，中段以「視覺 DNA ➔ 互動網頁 Live Demo ➔ 1080p 宣傳短片」層層堆疊感官震撼，最後以法規倫理揭露與行動呼籲（CTA）穩健收尾。為了幫助各組精準掌握每一秒的節奏分配與組員接棒動線，圖 15-2 繪製了 Demo Day 五分鐘黃金提案節奏與 Live Demo 三層風險備援藍圖。</p>
+<p><img src="img/fig15_2.png" alt="Demo Day 五分鐘黃金提案節奏與 Live Demo 風險備援藍圖" /></p>
+<p>觀察圖 15-2 上半部的五段式時間軸，並結合標竿案例《格外美好》的實務演練，我們將每一階段的「時間配額、負責角色、展示素材與核心說服目標」整理如下表，供各小組直接套用為 Google Slides 投影片骨架（建議全份簡報精簡在 <strong>8 至 10 頁</strong> 以內，避免換頁過於頻繁）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">提案階段與時長</th>
+<th style="text-align:left">建議主講角色</th>
+<th style="text-align:left">畫面與素材呈現</th>
+<th style="text-align:left">核心說服目標（以《格外美好》為例）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>① 痛點鉤子與數據</strong><br/><code>0:00 – 0:45</code> (45s)</td>
+<td style="text-align:left">PM 或<br/>內容策略師</td>
+<td style="text-align:left">1 頁震撼生活痛點圖 ＋ 第 5 週核心數據金句</td>
+<td style="text-align:left">30 秒內建立共感：點出台灣每年「超過 30%」格外品遭淘汰與大學外宿生蔬果攝取不足的雙重痛點，確立 SDG 12 命題。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>② 品牌 DNA 與視覺</strong><br/><code>0:45 – 1:30</code> (45s)</td>
+<td style="text-align:left">視覺設計與<br/>品牌總監</td>
+<td style="text-align:left">第 4 週主視覺 ＋ 第 11 週 Pomelli 色票與 IG/FB 圖卡對照</td>
+<td style="text-align:left">展現視覺一致性：說明如何以溫暖大地橘（<code>#E07A5F</code>）與深墨綠（<code>#3D405B</code>）扭轉醜蔬果的廉價刻板印象，並透過 Pomelli 快速擴展跨通路版面。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>③ 活動網頁 Live Demo</strong><br/><code>1:30 – 2:30</code> (60s)</td>
+<td style="text-align:left">內容策略師<br/>（搭配 1 人控鼠）</td>
+<td style="text-align:left">現場切換瀏覽器實機操作第 10 週活動專頁</td>
+<td style="text-align:left">證明互動落地性：由專人操作滑鼠捲動首屏、示範「300 元宿舍食譜查詢」互動與 CTA 按鈕，嚴控 60 秒內完成不迷航。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>④ 1080p 宣傳片播映</strong><br/><code>2:30 – 3:50</code> (80s)</td>
+<td style="text-align:left">多模態影音<br/>製作</td>
+<td style="text-align:left">全螢幕播放第 14 週完稿宣傳短片（30–60s）＋ 20 秒技術亮點</td>
+<td style="text-align:left">製造全場視聽高潮：完整播映短片後，用 20 秒簡短點出 Google Flow 主角一致性、Lyria 3 Pro 無版權配樂與 9:16 安全區設計巧思。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>⑤ 倫理揭露與 CTA 總結</strong><br/><code>3:50 – 5:00</code> (70s)</td>
+<td style="text-align:left">PM 總收尾</td>
+<td style="text-align:left">倫理合規徽章檢核頁 ＋ 活動網頁 QR Code 與專案金句</td>
+<td style="text-align:left">展現專業與誠信：交代第 6–7 週著作權、SynthID 浮水印保留與 AI 誠實揭露，邀請現場掃描 QR Code 體驗並優雅迎接評審 Q&amp;A。</td>
+</tr>
+</tbody>
+</table>
+<p>從上表的節奏設計可以看出，五分鐘提案最忌諱「一人從頭唸到尾」或「四人為了每頁都要輪流講而頻繁搶麥克風」。讓四位成員各自承接自己最熟悉的專業板塊（策略 ➔ 視覺 ➔ 網頁 ➔ 影音 ➔ 總結），不僅能在接棒時自然製造舞台節奏變化、抓住評審注意力，更能在進入 Q&amp;A 環節時，立刻由對應模組的負責人從容應答，充分展現 PBL 跨職能團隊的默契與分工深度。</p>
+<hr />
+<h3>2.2 善用 Google Slides 協作簡報與 Gemini 輔助演練：講稿收斂與模擬評審 Q&amp;A</h3>
+<p>在製作 Demo Day 提案簡報時，請全組一律使用 <strong>Google Slides</strong> 進行雲端即時共編，確保所有成員同步校對最新版本，且簡報主色調與字體務必完全繼承第 11 週的 Business DNA 規範。此外，本課程鼓勵同學善用 <strong>Gemini</strong> 作為你們的「24 小時免費提案教練與魔鬼評審」——將你們的五分鐘逐字講稿與專案摘要貼給 Gemini，請它幫忙精簡冗詞、計算精準語速（中文演講穩定語速約為 <strong>每分鐘 220 至 250 字</strong> ，扣除播放 45 秒影片與網頁切換時間，全組口語總字數應嚴格控制在 <strong>850 至 950 字</strong> 以內），並提前模擬評審可能拋出的尖銳問題。</p>
+<p>以下提供一份專為第 15 週演練設計的 <strong>結構化 Gemini 提案教練與模擬評審提示詞範本</strong> ，旨在協助各組於 10 分鐘內完成講稿瘦身與 Q&amp;A 防禦演練：</p>
+<pre><code class="language-text">【Gemini 提案講稿收斂與魔鬼評審模擬提示詞】
+
+# Role（角色設定）
+你是一位兼具「數位行銷創意總監」與「大學 SDGs 專題評審委員」雙重身分的嚴格教練。你擅長在 5 分鐘高張力提案（Pitch）中一眼看穿團隊的邏輯漏洞、過度美化（漂綠）或時間控管問題。
+
+# Context（專案背景與限制）
+- 專案名稱：《格外美好》——大學生活圈醜蔬果剩食搶救倡議（對應 SDG 12）
+- 總提案時間：嚴格限制 5 分鐘（300 秒），其中包含 45 秒 1080p 宣傳短片播映與 60 秒活動網頁 Live Demo。
+- 我們已完成的四大資產：NotebookLM 文獻洞察與企劃書、Gemini Canvas 活動網頁、Pomelli 品牌 DNA 跨通路圖卡、Google Flow / Vids 宣傳短片。
+
+# Input（貼上小組目前的口語講稿草稿）
+[在此貼上小組五段講稿草稿...]
+
+# Task（執行任務）
+1. **字數與語速體檢**：以中文口語每分鐘 230 字計算，檢查各段是否超時；若超時，請幫我刪去空泛的道德說教與過細的工具操作步驟，精煉為可直接上台朗讀的口語金句。
+2. **三題尖銳評審 Q&amp;A 預演**：請針對「SDGs 落地可行性」、「AI 著作權與 SynthID 倫理揭露」以及「跨平台導流轉換成效」三個面向，各提出 1 題最犀利的評審提問，並為我們草擬 30 秒內能展現專業度與誠實態度的標準應答骨架。
+
+</code></pre>
+<p>請細讀上方提示詞的設計邏輯：首先，我們在 <code># Context</code> 明確扣除了「45 秒影片播放」與「60 秒網頁互動」的實際耗時，避免 AI 誤以為全組有整整 5 分鐘可以講話而產出過長講稿；其次，我們要求它從 <strong>「落地可行性、AI 倫理合規、導流轉換成效」</strong> 這三個大學期末 Demo Day 評審命中率最高的面向出題拷問。各組在課堂上只需跑過一次這套模擬演練，上台面對真實提問時便能胸有成竹、對答如流。</p>
+<hr />
+<h3>2.3 現場 Live Demo 防災指南（Murphy's Law 備援清單）與最終倫理總複查</h3>
+<p>任何有過實戰提案經驗的團隊都知道一條鐵律—— <strong>莫非定律（Murphy's Law）</strong> ：「凡是現場展演有可能出錯的環節，在正式上台那一刻就特別容易出錯。」教室 Wi-Fi 突然卡頓、網頁圖片載入慢半拍、瀏覽器彈出登入視窗、或是影片播出來完全沒聲音，這些技術意外往往會在 10 秒內瞬間摧毀團隊累積一整學期的氣勢。</p>
+<p>正因如此，請回頭對照圖 15-2 下半部黃色區塊所建立的 <strong>「三層現場備援防線（Plan A / Plan B / Plan C）」</strong> ，並在今天（第 15 週）下課前就將這三層防線全部準備到位：</p>
+<ol>
+<li><strong>Plan A（標準線上即時展演）：</strong> Demo Day 當天提早 10 分鐘至講台電腦登入或開啟公開連結，預先在瀏覽器開好「Google Slides 簡報」與「活動網頁原型」兩個分頁，並實際按一下影片播放鍵確認教室喇叭音量適中且無破音。</li>
+<li><strong>Plan B（本機隨身碟離線切換）：</strong> 每組至少準備 <strong>兩支實體隨身碟（USB）</strong> （由 PM 與影音製作各持一支，防止單支遺失或讀不到），內部存放 <code>1080p MP4</code> 宣傳片原檔、可離線雙擊開啟的完整網頁資料夾（<code>index.html</code> 與圖檔），以及匯出好的 <code>PDF</code> 版備份簡報。現場一旦斷網，5 秒內即可無縫切換本機播放。</li>
+<li><strong>Plan C（預錄螢幕操作影帶）：</strong> 針對第 10 週的活動網頁，務必事前錄製一段 <strong>30 秒流暢捲動與按鈕互動的螢幕錄影</strong> ，直接嵌入在簡報備用頁中。萬一現場連本機瀏覽器都發生排版異常，主講人只需微笑說一句「為了節省時間，我們直接透過預錄操作畫面為大家導覽核心動線」，即可毫不慌亂地優雅過關！</li>
+</ol>
+<p>除了技術備援之外，本週也是全案最後一次執行 <strong>法規與倫理總複查（Final Compliance Sign-Off）</strong> 的黃金時點：請各組再次確認 Google Slides 簡報尾頁、活動網頁頁尾與宣傳短片片尾，均已清楚標註「本專題視覺與影音素材係透過 Google AI 工具生態系協作生成，並保留原生 SynthID 數位浮水印」，同時所有數據皆可回溯至第 5 週 NotebookLM 權威文獻，絕無捏造統計或未授權配樂字型。</p>
+<hr />
+<h3>2.4 課堂探索小活動：3 分鐘「評審尖銳提問快問快答急救」</h3>
+<p>在啟動 60 分鐘總體檢與一對一門診工作坊前，請各小組針對以下三個 Demo Day 現場高頻率出現的「評審尖銳提問」，在組內進行 3 分鐘的快問快答應對演練：</p>
+<ol>
+<li><strong>提問 A（AI 原創性與著作權）：</strong> 「你們的海報、配樂和短片都是用 Google AI 生成的，請問身為人類創作者，你們小組真正的原創貢獻與價值在哪裡？會不會有侵權風險？」</li>
+<li><strong>提問 B（數據真實性與漂綠質疑）：</strong> 「你們簡報上說台灣有超過 30% 的蔬果因為外觀被淘汰，這個數字是 AI 自己編出來的嗎？你們怎麼證明這不是一場漂亮的『漂綠（Greenwashing）』口號？」</li>
+<li><strong>提問 C（現場技術突發狀況）：</strong> 「假設你們上台第 2 分鐘點開活動網頁時，教室網路突然斷線畫面一片空白，組內哪一位成員負責在 5 秒內切換到哪一個備案？講者該說什麼話來穩住全場？」</li>
+</ol>
+<hr />
+<h3>2.5 老師的提醒</h3>
+<blockquote>
+<p><strong>老師的提醒：</strong></p>
+<ul>
+<li><strong>千萬不要「背稿唸經」或「低頭盯著手機讀逐字稿」！</strong> 投影片上是給評審看的「視覺關鍵字與成品展示」，不是你的 Word 提詞機。請把每頁投影片字數壓在 30 字以內，講者只要記住每一段的「三個核心關鍵點」，眼神自然看向評審與台下同學，就像在跟朋友熱情分享你們親手完成的作品一樣，感染力立刻倍增！</li>
+<li><strong>彩排一定要「真的按下碼表」且「真的點開網頁與影片」！</strong> 很多組彩排時習慣說「這邊就播 45 秒影片，先跳過」，結果正式上台才發現切換視窗、全螢幕播放、調音量加上講者換麥克風，光這些動作就吃掉了整整 35 秒，導致結尾來不及講就被強制消音。請務必連「切換分頁與交接麥克風」都算進 5 分鐘計時裡！</li>
+</ul>
+</blockquote>
+<hr />
+<h2>第三節：PBL 課堂工作坊——60 分鐘一對一深度診斷、作品打磨與計時彩排</h2>
+<h3>3.1 課堂實作總覽與 60 分鐘進度規劃</h3>
+<p>本節課是整學期最關鍵的「考前總體檢與拋光衝刺」—— <strong>PBL 小組實作工作坊暨教師一對一深度診斷（60 分鐘）</strong> 。在本節課的 60 分鐘內，教室將啟動 <strong>「雙軌平行運作模式」</strong> ：當某一組正與授課教師進行一對一總體檢門診時，其餘各組絕非坐在座位上乾等，而是必須嚴格依照進度推進資產封存、簡報定稿、雙軌修補與跨組模擬計時彩排。</p>
+<p>為了讓所有小組在 60 分鐘內高效率完成所有打磨項目，圖 15-3 規劃了四大實作任務的推進甘特圖，請各組專案經理（PM）全程掌時並協調組內人力調度：</p>
+<p><img src="img/fig15_3.png" alt="第三階段 PBL 小組實作：60 分鐘總體檢、作品打磨與計時彩排甘特圖" /></p>
+<p>觀察圖 15-3 的時間軸配置，四大任務的分工與時程規劃如下：</p>
+<ul>
+<li><strong>任務一（15 分鐘）：</strong> 全案資產總盤點、Google Drive 標準封存與缺口急救（PM 主導，建立 <code>01~05</code> 目錄、統一命名、完成無痕權限與四維度一致性快檢）</li>
+<li><strong>任務二（20 分鐘）：</strong> Google Slides 提案簡報定稿與 5 分鐘講稿對焦（內容策略與視覺總監主導，完成 8–10 頁簡報、嵌入短片與網頁 QR Code，並用 Gemini 收斂講稿字數）</li>
+<li><strong>任務三（15 分鐘）：</strong> 教師一對一深度診斷與雙軌平行打磨（全組接力，與教師核對第 14 週盲審清單與全案缺口，並由影音／網頁負責人同步修補最後 10 分魔鬼細節）</li>
+<li><strong>任務四（10 分鐘）：</strong> 跨組 5 分鐘模擬計時彩排與教師查核簽章（全組實戰上陣，按下碼表實測 5 分鐘接棒與備援切換，完成模擬 Q&amp;A 並取得《實作單》簽核）</li>
+</ul>
+<hr />
+<h3>3.2 任務一：全案資產總盤點、Google Drive 封存與缺口急救（15 分鐘）</h3>
+<p>請各組 PM 立即開啟小組共用的 <strong>Google Drive</strong> 專案根目錄，帶領全組依照第一節的標準架構完成總清點與封存：</p>
+<ol>
+<li><strong>建立標準交付目錄：</strong> 建立 <code>01_企劃與洞察報告</code>、<code>02_活動網頁原型</code>、<code>03_品牌DNA與跨通路視覺</code>、<code>04_多模態影音成品</code> 與 <code>05_Demo_Day_簡報與導覽</code> 五個標準資料夾，將第 4 週至第 14 週的最終定稿檔案依規範重新命名歸位，並將過時的草稿移入 <code>Archive_舊檔</code> 資料夾避免混淆。</li>
+<li><strong>執行四維度一致性快檢：</strong> 逐一比對企劃書、活動網頁、Pomelli 圖卡與 <code>1080p</code> 宣傳片中的「專案名稱、核心數據、主色票與片尾 CTA」，凡發現前後不一致處，立即列為本節課最優先修補項目（P0 緊急清單）。</li>
+<li><strong>無痕權限與備援建置：</strong> 將雲端根目錄與所有連結權限設為「知道連結的任何人皆可檢視」，並以無痕瀏覽器實測確認零 403 錯誤；同時錄製 30 秒活動網頁操作螢幕錄影存為 Plan C 備援檔。</li>
+</ol>
+<hr />
+<h3>3.3 任務二：Google Slides 提案簡報定稿與 5 分鐘講稿對焦（20 分鐘）</h3>
+<p>在資產歸檔的同時，內容策略師與視覺總監攜手完成 <strong>Google Slides</strong> 五分鐘提案簡報與口語講稿收斂：</p>
+<ol>
+<li><strong>精簡高張力視覺排版：</strong> 依據圖 15-2 的五段式架構製作 <strong>8 至 10 頁</strong> Google Slides 簡報，嚴格套用第 11 週 Business DNA 色票與字體階層，每頁文字力求極簡（不超過 30 字），把視覺版面留給你們最引以為傲的數據金句、圖卡對照、網頁截圖與宣傳短片。</li>
+<li><strong>講稿瘦身與 Q&amp;A 備戰：</strong> 運用第二節的 Gemini 提示詞範本，將各組員負責段落的口語講稿收斂至總字數 <strong>850–950 字</strong> 以內，並針對「AI 原創貢獻、數據來源、SynthID 倫理揭露與導流轉換」擬定三題 30 秒內精準應答策略。</li>
+<li><strong>製作行動呼籲 QR Code 與 PDF 備份：</strong> 將第 10 週活動網頁連結轉為高對比 QR Code 置於簡報尾頁（並用手機實掃測試），同步匯出一份 <code>PDF</code> 版簡報與 <code>1080p MP4</code> 存入小組兩支實體隨身碟中。</li>
+</ol>
+<hr />
+<h3>3.4 任務三：教師一對一深度診斷與雙軌平行打磨（15 分鐘）</h3>
+<p>本階段由授課教師與助教依序走訪各組進行 <strong>一對一深度診斷門診</strong> ，其餘組別同步執行「雙軌平行打磨」：</p>
+<ol>
+<li><strong>教師一對一門診（每組重點診斷）：</strong> 各組向教師開啟 Google Drive 總交付包與 Google Slides 簡報，主動回報「第 14 週手機外放盲審收集到的改進清單」與目前最擔心的技術瓶頸；教師將針對 <strong>敘事主軸聚焦度、跨平台一致性、Live Demo 動線與倫理揭露完整性</strong> 給予精準修改處方。</li>
+<li><strong>雙軌平行修補（不浪費任何一分鐘）：</strong> 一旦獲得教師診斷意見，組內立刻分工修補——例如影音製作針對第 14 週盲審指出的「某一秒字幕略偏低」或「結尾配樂收太急」回 Google Vids 快速微調重出；網頁負責人修正 HTML 按鈕文字或圖片破圖；PM 同步更新《00_專案資產總導覽_README》。</li>
+</ol>
+<hr />
+<h3>3.5 任務四：跨組 5 分鐘模擬計時彩排與教師查核簽章（10 分鐘）</h3>
+<p>課堂最後 10 分鐘，全班進入最接近真實舞台的 <strong>「跨組 5 分鐘模擬計時彩排（Timed Dress Rehearsal）」</strong> 與最終簽核：</p>
+<ol>
+<li><strong>跨組計時實戰彩排（6 分鐘）：</strong>
+<ul>
+<li>兩組配對互當評審，由計時組按下手機 <strong>5 分鐘（300 秒）倒數碼表</strong> 。</li>
+<li>演練組必須全程站立（或模擬講台站位），實際演練 <strong>「開場破題 ➔ 視覺展示 ➔ 實際點擊切換活動網頁 ➔ 實際播放短片片段 ➔ 倫理收尾」</strong> 的完整接棒流程，並在結束後接受配對組拋出 1 題即興尖銳提問。</li>
+<li>彩排結束後，請配對組於《實作單》誠實記錄實際總耗時（如 <code>4 分 48 秒</code> 或 <code>超時 35 秒</code>）以及最急需修正的一項舞台表現建議。</li>
+</ul>
+</li>
+<li><strong>教師現場總體檢簽章（4 分鐘）：</strong>
+<ul>
+<li>授課教師與助教依據各組《實作單》與雲端交付包，核對第 15 週四大上台通行指標：
+<ul>
+<li class="task-list-item"><input type="checkbox" checked disabled> 是否完成 Google Drive 五資料夾標準封存，且通過無痕瀏覽器權限實測（零 403 錯誤）？</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 企劃書、活動網頁、Pomelli 圖卡與 1080p 宣傳短片是否達成語意、數據、視覺 DNA 與 CTA 四維度一致？</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 是否完成 8–10 頁 Google Slides 提案簡報、備妥 Plan B 隨身碟與 Plan C 網頁預錄備援？</li>
+<li class="task-list-item"><input type="checkbox" checked disabled> 是否完成跨組 5 分鐘計時彩排（總長控管於 <code>4:30 – 5:00</code>）與最終 SynthID 倫理揭露確認？</li>
+</ul>
+</li>
+<li>通過所有指標之小組，由教師於《實作單》正式簽章核可，宣告專案進入 <strong>版本鎖定（Freeze v1.0）</strong> ，準備於下週 Demo Day 閃耀登場！</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h3>3.6 老師的真心話</h3>
+<blockquote>
+<p><strong>老師的真心話：</strong></p>
+<ul>
+<li><strong>走過今天這場總體檢，你們就已經贏過 80% 臨陣磨槍的團隊了！</strong> 在真實職場上，客戶或主管評斷一個數位行銷團隊是否專業，往往就在「點開連結有沒有被權限擋住」、「簡報字數有沒有精煉」、「現場網頁斷線時能不能 5 秒內淡定切換備案」這些魔鬼細節裡。今天流下的每一滴排練汗水，都是下週站在台上自信微笑的底氣。</li>
+<li><strong>記得在 Demo Day 前一天「全面封存、好好睡一覺」：</strong> 千萬不要在發表前夜凌晨三點還在改影片、換網頁背景圖！歷史證明，凌晨三點臨時改動最容易改出新的破圖或忘記重新匯出音軌。請在這週內把今天盤點出的小瑕疵全部修完、鎖定最終版（Freeze v1.0），下週帶著最飽滿的精神站上舞台，把你們這 16 週最棒的永續故事說給全班聽！</li>
+</ul>
+</blockquote>
+<hr />
+<h2>本章小結與課後任務</h2>
+<h3>核心觀念回顧</h3>
+<ol>
+<li><strong>跨平台品牌一致性（One Voice, One Look, One Journey）：</strong> 期末總體檢的核心並非重做新素材，而是對齊「語意數據、Business DNA 視覺、線上 CTA 導流閉環與法規倫理揭露」四大接縫，徹底消除拼裝車效應。</li>
+<li><strong>Google Workspace 標準化交付與無痕實測：</strong> 透過 <code>01~05</code> 標準資料夾結構、清晰檔名規範與無痕瀏覽器權限檢查，確保任何評審或外部觀眾都能在 5 秒內順暢檢視全案數位資產。</li>
+<li><strong>五分鐘高張力提案節奏：</strong> 摒棄 16 週流水帳，採「45 秒痛點數據 ➔ 45 秒品牌視覺 ➔ 60 秒網頁 Live Demo ➔ 80 秒短片高潮與拆解 ➔ 70 秒倫理收尾與 CTA」的接力結構，將口語總字數收斂在 850–950 字內。</li>
+<li><strong>Live Demo 三層防災備援（Plan A / B / C）：</strong> 永遠為莫非定律做好準備——線上即時展示（Plan A）、雙隨身碟本機離線檔（Plan B）與 30 秒網頁操作預錄影帶（Plan C）三道防線齊備，就能在舞台上處變不驚。</li>
+</ol>
+<hr />
+<h3>本週產出與課後檢核清單（Checklist）</h3>
+<p>請各組專案經理（PM）與全體組員在課後（最遲於第 16 週 Demo Day 前 24 小時）完成最終版本鎖定（Freeze v1.0），並逐項勾選確認：</p>
+<ul>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>完成 Google Drive 期末總交付包封存</strong>：確認 <code>01~05</code> 標準資料夾齊備、檔名規範清晰、附上 <code>00_專案資產總導覽_README</code>，且通過無痕瀏覽器實測無權限阻擋。</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>完成教師一對一診斷與盲審微調清單</strong>：確認已依據第 14 週手機外放盲審與第 15 週教師門診建議，完成跨平台文字、字幕安全區、音量或網頁按鈕的最終修補。</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>定稿 Google Slides 提案簡報與雙重備援</strong>：確認簡報精簡於 8–10 頁、尾頁附可掃描之活動網頁 QR Code 與 AI 倫理揭露；並備妥兩支實體隨身碟（含 <code>1080p MP4</code>、離線網頁、PDF 簡報與 30 秒操作預錄檔）。</li>
+<li class="task-list-item"><input type="checkbox" disabled> <strong>完成全組計時彩排與繳交本週實作單</strong>：確認全組實測演練總長穩定落在 <code>4 分 30 秒至 5 分 00 秒</code> 之間，並將本週《實作單》上傳至課程雲端平台。</li>
+</ul>
+<hr />
+<h3>下週預告</h3>
+<p>下一週（第 16 週，12/30）將迎來本學期最令人期待的壓軸盛典—— <strong>【作品整合發表與回饋討論（Demo Day）】</strong> ！</p>
+<p>每一組將依抽籤順序登上正式舞台，在限時 <strong>5 分鐘發表 ＋ 3 分鐘評審與同儕 Q&amp;A</strong> 的節奏中，完整總體檢並綻放你們歷經 16 週淬鍊而成的 <strong>「概念洞察 ➔ 互動網頁 ➔ 跨通路品牌視覺 ➔ 1080p 多模態影音」</strong> 全案成果！請各組務必提早 10 分鐘抵達教室完成設備與音訊測試，帶著雙重隨身碟與滿滿自信，為你們的《數位內容設計》專案寫下最閃亮的句點！</p>
+<hr />
+<h2>實作工作紙：SDGs 專題全案進度總檢核與 Demo Day 排練打磨單</h2>
+<p>本工作單為本週實習評量與上台通行審查項目，對應產出之正式 Word 檔案為 <strong><code>SDGs_專題全案進度總檢核與Demo_Day排練打磨單.docx</code></strong> 。請各組結合課堂 Google Workspace 封存、一對一門診與模擬彩排，完成以下記錄與審計檢核：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">評量模組與檢核項目</th>
+<th style="text-align:left">小組填寫與實作記錄內容（小組共編區）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>小組基本資訊與雲端交付包</strong></td>
+<td style="text-align:left">組別：第 ＿＿＿ 組 ｜ 專案名稱：《＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿》<br/>Google Drive 總交付包權限實測：□ 已建立 <code>01~05</code> 標準目錄　□ 已通過無痕瀏覽器測試（零 403 錯誤）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>跨平台一致性四維度總體檢</strong><br/>（語意、視覺、導流與倫理）</td>
+<td style="text-align:left">• <strong>語意與數據統一</strong>：□ 企劃書、網頁、圖卡、短片與簡報之名稱、Slogan 與 W5 數據 100% 一致<br/>• <strong>視覺 DNA 與主角連貫</strong>：□ 全案嚴守 W11 Business DNA 色票字型，影片主角無漂移穿幫<br/>• <strong>線上導流閉環（CTA）</strong>：□ 圖卡與短片片尾 CTA 與 W10 網頁首屏按鈕完全呼應<br/>• <strong>最終倫理合規複查</strong>：□ 保留 SynthID 水印，短片／網頁／簡報皆已標註 AI 協作揭露且零侵權</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>一對一門診與最後打磨清單</strong><br/>（整合 W14 盲審與 W15 教師意見）</td>
+<td style="text-align:left">• <strong>最優先修補項目（P0 缺口急救）</strong>：<br/>  1. ＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿（負責人：＿＿＿＿＿ ｜ □ 已修復）<br/>  2. ＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿（負責人：＿＿＿＿＿ ｜ □ 已修復）<br/>• <strong>版本鎖定宣告</strong>：□ 本組已完成微調並鎖定最終交付版（Freeze v1.0）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>Demo Day 簡報與三層備援</strong><br/>（Plan A / Plan B / Plan C）</td>
+<td style="text-align:left">• <strong>Google Slides 定稿</strong>：總頁數 ＿＿＿ 頁（建議 8–10 頁） ｜ □ 尾頁已附實測可掃之網頁 QR Code<br/>• <strong>三層防災備援確認</strong>：□ Plan A 線上分頁與音量測試規劃　□ Plan B 兩支隨身碟（含 MP4／離線網頁／PDF）　□ Plan C 30 秒網頁操作預錄影帶已嵌入簡報</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>跨組 5 分鐘計時模擬彩排</strong><br/>（Timed Dress Rehearsal）</td>
+<td style="text-align:left">• <strong>互評計時組別</strong>：第 ＿＿＿ 組 ｜ 計時與評審代表：＿＿＿＿＿<br/>• <strong>實測總耗時</strong>：＿＿＿ 分 ＿＿＿ 秒（標準區間：<code>4:30 – 5:00</code> ｜ □ 達標　□ 超時需刪減講稿）<br/>• <strong>分工接棒與即興 Q&amp;A 診斷</strong>：<br/>  - 舞台節奏與切換流暢度：□ 流暢自然且操作無卡頓　□ 切換分頁／影片耗時過久<br/>  - 模擬評審尖銳提問與本組改進備忘：「＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿」</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>課堂總體檢與上台通行簽核</strong><br/>（授課教師／助教現場查核簽章）</td>
+<td style="text-align:left">□ 完成 Drive 標準封存與無痕權限實測　□ 通過四維度一致性與 SynthID 倫理終極複查<br/>□ 完成 Slides 簡報與 Plan B/C 備援建置　□ 完成 5 分鐘計時彩排取得 Demo Day 通行證<br/>教師／助教總評意見與簽章：＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿＿</td>
+</tr>
+</tbody>
+</table>
+
+</body>
+</html>

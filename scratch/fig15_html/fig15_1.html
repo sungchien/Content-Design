@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 22.5px;
+  font-weight: 700;
+  padding: 11px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.box { border-radius: 14px; padding: 18px 20px; background: #ffffff; }
+.box-top { border: 2px solid #64748b; }
+.box-mid { border: 2.5px solid #2563eb; background: #f8fbff; }
+.box-bot { border: 2.5px solid #059669; background: #ecfdf5; }
+.box-h { text-align: center; font-size: 17.5px; font-weight: 700; margin-bottom: 14px; }
+.box-top .box-h { color: #1e293b; }
+.box-mid .box-h { color: #1d4ed8; }
+.box-bot .box-h { color: #047857; margin-bottom: 8px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.mini { border: 1.5px solid #94a3b8; border-radius: 10px; padding: 12px 10px; background: #f8fafc; text-align: center; }
+.mini.hl1 { border-color: #2563eb; background: #eff6ff; }
+.mini.hl2 { border-color: #0284c7; background: #f0f9ff; }
+.mini.hl3 { border-color: #d97706; background: #fffbeb; }
+.mini.hl4 { border-color: #7c3aed; background: #f5f3ff; }
+.mini-t { font-size: 14.2px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.mini-b { font-size: 12.8px; line-height: 1.5; color: #475569; }
+.sub-note { text-align: center; font-size: 13.5px; color: #334155; margin-top: 12px; font-weight: 600; }
+.grid3-mid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.track-card { border-radius: 12px; padding: 14px 16px; background: #ffffff; }
+.tc-a { border: 2px solid #2563eb; }
+.tc-b { border: 2px solid #d97706; }
+.tc-c { border: 2px solid #059669; }
+.tc-t { font-size: 15px; font-weight: 700; text-align: center; margin-bottom: 9px; padding-bottom: 6px; border-bottom: 1px solid #e2e8f0; }
+.tc-a .tc-t { color: #1d4ed8; }
+.tc-b .tc-t { color: #b45309; }
+.tc-c .tc-t { color: #047857; }
+.track-card ul { list-style: none; font-size: 13px; line-height: 1.65; color: #334155; }
+.track-card li::before { content: "• "; font-weight: bold; }
+.tc-a li::before { color: #2563eb; }
+.tc-b li::before { color: #d97706; }
+.tc-c li::before { color: #059669; }
+.bot-p { text-align: center; font-size: 14.5px; line-height: 1.65; color: #065f46; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第十五週：全案四維度資產總盤點與 Google Workspace 協作交付架構】</div>
+  <div class="box box-top">
+    <div class="box-h">【第 1 週 ～ 第 14 週累積之四大核心數位資產支柱】</div>
+    <div class="grid4">
+      <div class="mini hl1"><div class="mini-t">支柱一：策略與數據</div><div class="mini-b">W5 NotebookLM 文獻洞察<br>W9 情緒分析與企劃書<br>W6–7 智財與偏誤查核</div></div>
+      <div class="mini hl2"><div class="mini-t">支柱二：活動網頁原型</div><div class="mini-b">W10 Gemini Canvas 專頁<br>可互動 HTML/CSS 原型<br>明確 CTA 行動轉換終點</div></div>
+      <div class="mini hl3"><div class="mini-t">支柱三：品牌視覺矩陣</div><div class="mini-b">W4 Imagen 3 核心主視覺<br>W11 Pomelli Business DNA<br>IG / FB 跨通路規格圖卡</div></div>
+      <div class="mini hl4"><div class="mini-t">支柱四：多模態宣傳短片</div><div class="mini-b">W12 Flow 一致性分鏡動態<br>W13 Vids 配樂與情緒旁白<br>W14 1080p MP4 安全區成片</div></div>
+    </div>
+    <div class="sub-note">▼ 不排新進度：全面轉入「跨通路一致性總體檢 × 缺口急救 × Demo Day 彩排」 ▼</div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>匯入 Google Workspace 標準化專案封存與一對一品質打磨</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-mid">
+    <div class="box-h">【第 15 週核心打磨引擎：三道終極品管關卡】</div>
+    <div class="grid3-mid">
+      <div class="track-card tc-a">
+        <div class="tc-t">1. 跨平台一致性總體檢</div>
+        <ul>
+          <li><b>語意對齊</b>：Slogan 與數據全案統一</li>
+          <li><b>視覺 DNA</b>：色票、字型、主角零漂移</li>
+          <li><b>導流閉環</b>：圖卡➔短片➔網頁無斷鏈</li>
+          <li><b>合規複查</b>：SynthID 與 AI 揭露完整</li>
+        </ul>
+      </div>
+      <div class="track-card tc-b">
+        <div class="tc-t">2. Google Workspace 封存</div>
+        <ul>
+          <li><b>Drive 目錄</b>：01~05 編號標準歸檔</li>
+          <li><b>共用權限</b>：開啟檢視權限防 403 擋門</li>
+          <li><b>Slides 簡報</b>：嵌入影片與網頁 QR Code</li>
+          <li><b>離線備援</b>：本機備份 MP4 與網頁截圖</li>
+        </ul>
+      </div>
+      <div class="track-card tc-c">
+        <div class="tc-t">3. 一對一診斷與計時彩排</div>
+        <ul>
+          <li><b>教師門診</b>：10 分鐘精準揪出失分死角</li>
+          <li><b>雙軌修補</b>：分組同步修復音畫與排版</li>
+          <li><b>5 分鐘計時</b>：演練接棒節奏與 Live Demo</li>
+          <li><b>Q&amp;A 防禦</b>：模擬評審倫理與實務拷問</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="arrow-block"><div class="arrow-line"></div><div>取得教師總體檢簽核，鎖定最終封存版本（Freeze v1.0）</div><div class="arrow-line"></div><div class="arrow-head"></div></div>
+  <div class="box box-bot">
+    <div class="box-h">【第 16 週 Demo Day 正式舞台：零失誤整合展演】</div>
+    <div class="bot-p"><b>交付成果：</b>雲端標準交付資料夾 ＋ 5 分鐘高張力簡報（Google Slides） ＋ 網頁 Live Demo ＋ 1080p 宣傳片播映 ＋ 離線雙重備援</div>
+  </div>
+</div>
+</body></html>

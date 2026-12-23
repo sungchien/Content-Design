@@ -1,0 +1,131 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 22.5px;
+  font-weight: 700;
+  padding: 11px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.gantt {
+  background: #ffffff;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 14px;
+  overflow: hidden;
+}
+.g-head {
+  display: grid;
+  grid-template-columns: 340px repeat(4, 1fr);
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: center;
+}
+.g-head > div { padding: 11px 8px; border-right: 1px solid #334155; }
+.g-head > div:first-child { text-align: left; padding-left: 16px; }
+.row {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  border-top: 1px solid #e2e8f0;
+  align-items: center;
+}
+.r-lbl { padding: 13px 16px; border-right: 1.5px solid #cbd5e1; background: #f8fafc; }
+.r-t { font-size: 14.5px; font-weight: 700; color: #0f172a; margin-bottom: 3px; }
+.r-sub { font-size: 12.2px; color: #475569; }
+.track {
+  position: relative;
+  height: 54px;
+  background: repeating-linear-gradient(
+    to right,
+    transparent 0%,
+    transparent calc(25% - 1px),
+    #e2e8f0 calc(25% - 1px),
+    #e2e8f0 25%
+  );
+  display: flex;
+  align-items: center;
+}
+.bar {
+  position: absolute;
+  height: 32px;
+  border-radius: 8px;
+  color: #ffffff;
+  font-size: 12.8px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+}
+.b1 { left: 0%; width: 25%; background: linear-gradient(90deg, #2563eb, #3b82f6); }
+.b2 { left: 25%; width: 33.33%; background: linear-gradient(90deg, #d97706, #f59e0b); }
+.b3 { left: 58.33%; width: 25%; background: linear-gradient(90deg, #7c3aed, #8b5cf6); }
+.b4 { left: 83.33%; width: 16.67%; background: linear-gradient(90deg, #059669, #10b981); }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【第三階段 PBL 小組實作：60 分鐘總體檢、作品打磨與計時彩排甘特圖】</div>
+  <div class="gantt">
+    <div class="g-head">
+      <div>任務模組與主導角色</div>
+      <div>0 – 15 分鐘</div>
+      <div>15 – 30 分鐘</div>
+      <div>30 – 45 分鐘</div>
+      <div>45 – 60 分鐘</div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務一：全案資產盤點與 Drive 封存</div><div class="r-sub">PM 主導（01~05 目錄歸檔＋權限與斷鏈檢測）</div></div>
+      <div class="track"><div class="bar b1">15 min｜盤點封存</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務二：Slides 簡報定稿與 5 分鐘講稿</div><div class="r-sub">內容＋視覺協作（嵌入短片、QR Code 與備援）</div></div>
+      <div class="track"><div class="bar b2">20 min｜簡報定稿與講稿</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務三：教師一對一診斷與雙軌打磨</div><div class="r-sub">全組平行修補（門診揪錯＋即時修正影音/網頁）</div></div>
+      <div class="track"><div class="bar b3">15 min｜門診打磨</div></div>
+    </div>
+    <div class="row">
+      <div class="r-lbl"><div class="r-t">任務四：跨組 5 分鐘模擬彩排與簽核</div><div class="r-sub">全組接力上陣（計時彩排＋模擬 Q&amp;A＋簽章）</div></div>
+      <div class="track"><div class="bar b4">10 min｜彩排簽核</div></div>
+    </div>
+  </div>
+</div>
+</body></html>

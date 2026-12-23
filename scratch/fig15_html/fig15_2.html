@@ -1,0 +1,166 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif;
+  background: #ffffff;
+  padding: 24px;
+  color: #1f2937;
+}
+.canvas {
+  width: 1120px;
+  margin: 0 auto;
+  background: #f8fafc;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 20px;
+  padding: 28px 30px 30px 30px;
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.06);
+}
+.pill-title {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 22px auto;
+  background: #1e293b;
+  color: #ffffff;
+  font-size: 22.5px;
+  font-weight: 700;
+  padding: 11px 30px;
+  border-radius: 999px;
+  letter-spacing: 0.5px;
+}
+.arrow-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px 0;
+  color: #334155;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.arrow-line { width: 2.5px; height: 14px; background: #334155; }
+.arrow-head {
+  width: 0; height: 0;
+  border-left: 7px solid transparent;
+  border-right: 7px solid transparent;
+  border-top: 10px solid #334155;
+}
+
+.timeline-wrap {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.stage {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 14px 12px;
+  border-top: 6px solid #2563eb;
+  border-left: 1.5px solid #cbd5e1;
+  border-right: 1.5px solid #cbd5e1;
+  border-bottom: 1.5px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+}
+.st1 { border-top-color: #dc2626; }
+.st2 { border-top-color: #d97706; }
+.st3 { border-top-color: #2563eb; }
+.st4 { border-top-color: #7c3aed; }
+.st5 { border-top-color: #059669; }
+.st-time {
+  display: inline-block;
+  width: fit-content;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+.st1 .st-time { background: #dc2626; }
+.st2 .st-time { background: #d97706; }
+.st3 .st-time { background: #2563eb; }
+.st4 .st-time { background: #7c3aed; }
+.st5 .st-time { background: #059669; }
+.st-title { font-size: 15px; font-weight: 700; color: #0f172a; margin-bottom: 6px; }
+.st-role { font-size: 12.2px; font-weight: 700; color: #475569; margin-bottom: 8px; padding-bottom: 6px; border-bottom: 1px dashed #cbd5e1; }
+.st-desc { font-size: 12.5px; line-height: 1.55; color: #334155; }
+.backup-box {
+  background: #fffbeb;
+  border: 2px solid #f59e0b;
+  border-radius: 14px;
+  padding: 16px 20px;
+}
+.backup-h {
+  font-size: 16px;
+  font-weight: 700;
+  color: #92400e;
+  margin-bottom: 10px;
+  text-align: center;
+}
+.backup-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.b-card {
+  background: #ffffff;
+  border: 1.5px solid #fcd34d;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.b-t { font-size: 13.8px; font-weight: 700; color: #b45309; margin-bottom: 4px; }
+.b-d { font-size: 12.5px; line-height: 1.5; color: #475569; }
+</style></head><body>
+<div class="canvas" id="card">
+  <div class="pill-title">【Demo Day 五分鐘黃金提案節奏與 Live Demo 風險備援藍圖】</div>
+  <div class="timeline-wrap">
+    <div class="stage st1">
+      <div class="st-time">0:00 – 0:45 (45s)</div>
+      <div class="st-title">① 痛點鉤子與數據</div>
+      <div class="st-role">主講：PM / 內容策略</div>
+      <div class="st-desc">以生活微觀情境破題，拋出 W5 NotebookLM 權威數據（如 30% 格外品損耗）與 W9 情緒洞察，確立 SDGs 命題。</div>
+    </div>
+    <div class="stage st2">
+      <div class="st-time">0:45 – 1:30 (45s)</div>
+      <div class="st-title">② 品牌 DNA 與視覺</div>
+      <div class="st-role">主講：視覺品牌總監</div>
+      <div class="st-desc">展示 W4 主視覺與 W11 Pomelli 提煉之品牌色票字型，對照 IG / FB 跨通路圖卡如何達成高辨識度。</div>
+    </div>
+    <div class="stage st3">
+      <div class="st-time">1:30 – 2:30 (60s)</div>
+      <div class="st-title">③ 活動網頁 Live Demo</div>
+      <div class="st-role">主講：內容 / 網頁操作</div>
+      <div class="st-desc">現場開啟 W10 互動專頁，流暢捲動示範核心功能與行動呼籲 CTA（嚴格控時 1 分鐘內，避免迷航）。</div>
+    </div>
+    <div class="stage st4">
+      <div class="st-time">2:30 – 3:50 (80s)</div>
+      <div class="st-title">④ 1080p 宣傳片播映</div>
+      <div class="st-role">主講：多模態影音製作</div>
+      <div class="st-desc">全螢幕播放 W14 完稿短片（30–60s），播畢用 20 秒點出 Flow 一致性、Lyria 配樂與安全區後製巧思。</div>
+    </div>
+    <div class="stage st5">
+      <div class="st-time">3:50 – 5:00 (70s)</div>
+      <div class="st-title">⑤ 倫理揭露與 CTA 總結</div>
+      <div class="st-role">主講：PM 總收尾</div>
+      <div class="st-desc">說明 W6–7 著作權、SynthID 浮水印保留與 AI 誠實揭露，以金句＋網頁 QR Code 收尾並進入 Q&amp;A。</div>
+    </div>
+  </div>
+  <div class="backup-box">
+    <div class="backup-h">【Live Demo 莫非定律（Murphy's Law）三層現場備援防線】</div>
+    <div class="backup-grid">
+      <div class="b-card">
+        <div class="b-t">Plan A：標準線上即時展演</div>
+        <div class="b-d">提前 10 分鐘測試教室電腦 Wi-Fi、瀏覽器分頁預載活動網頁、確認擴音音量與 Google Slides 內嵌影片播放。</div>
+      </div>
+      <div class="b-card">
+        <div class="b-t">Plan B：本機隨身碟離線切換</div>
+        <div class="b-d">隨身碟內建 1080p MP4 原檔、本機 HTML 網頁資料夾與 PDF 版簡報；遇斷網 5 秒內無縫切換本機播放。</div>
+      </div>
+      <div class="b-card">
+        <div class="b-t">Plan C：錄影預錄與靜態高畫質備案</div>
+        <div class="b-d">事前錄製一段 30 秒網頁操作螢幕錄影嵌入投影片；若連本機瀏覽器都異常，直接播預錄影帶講解不停場。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
